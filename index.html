@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>O-Way Pro | အိုးဝေ</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#000000', surface: '#111111', surfaceLight: '#1A1A1A',
+                        primary: '#CCFF00', danger: '#FF3366', lightPrimary: '#10B981'
+                    },
+                    fontFamily: { mm: ['Padauk', 'sans-serif'] },
+                    boxShadow: { 
+                        'neon': '0 0 15px rgba(204, 255, 0, 0.15)',
+                        'neon-strong': '0 0 25px rgba(204, 255, 0, 0.4)' 
+                    },
+                    transitionTimingFunction: { 'spring': 'cubic-bezier(0.32, 0.72, 0, 1)' }
+                }
+            }
+        }
+    </script>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Padauk', sans-serif; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+        ::-webkit-scrollbar { display: none; }
+        
+        /* Smooth, Light & Fluid Animations */
+        .fade-in { animation: fadeIn 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards; }
+        .slide-up { animation: slideUp 0.5s cubic-bezier(0.32, 0.72, 0, 1) forwards; }
+        .slide-down { animation: slideDown 0.4s cubic-bezier(0.32, 0.72, 0, 1) forwards; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDown { from { transform: translateY(0); } to { transform: translateY(100%); opacity: 0; } }
+
+        /* View Transitions */
+        .view-section { 
+            display: none; 
+            opacity: 0; 
+            transform: translateY(15px) scale(0.98); 
+        }
+        .view-section.active { 
+            display: block; 
+            animation: smoothEnter 0.5s cubic-bezier(0.32, 0.72, 0, 1) forwards; 
+        }
+        @keyframes smoothEnter {
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .glass-header { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .input-clean { background: transparent; border: none; border-bottom: 1px solid #D1D5DB; border-radius: 0; padding: 8px 0; color: #111827; transition: border-color 0.3s ease; width: 100%; }
+        .dark .input-clean { border-bottom: 1px solid #333; color: #fff; }
+        .input-clean:focus { outline: none; border-bottom-color: #10B981; box-shadow: none; }
+        .dark .input-clean:focus { border-bottom-color: #CCFF00; }
+        ::-webkit-calendar-picker-indicator { opacity: 0.5; }
+        .dark ::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.7; }
+        
+        /* Touch feedback */
+        .active-scale { transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1); }
+        .active-scale:active { transform: scale(0.94); }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-dark text-gray-800 dark:text-gray-300 antialiased h-screen w-full flex justify-center overflow-hidden">
+
+    <div class="w-full max-w-md h-full relative flex flex-col bg-gray-50 dark:bg-dark overflow-hidden shadow-2xl transition-colors duration-500">
+        
+        <!-- Sidebar Menu Overlay -->
+        <div id="sidebarOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden fade-in" onclick="toggleSidebar()"></div>
+        <!-- Sidebar Drawer -->
+        <div id="sidebar" class="fixed top-0 left-0 bottom-0 w-64 bg-white/95 dark:bg-surface/95 backdrop-blur-xl border-r border-gray-200 dark:border-white/5 z-50 transform -translate-x-full transition-transform duration-400 ease-spring shadow-2xl flex flex-col">
+            <div class="p-6 pb-4 border-b border-gray-100 dark:border-white/5">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 dark:bg-primary/10 flex items-center justify-center mb-3">
+                    <svg class="w-6 h-6 text-emerald-600 dark:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h2 class="text-xl font-bold text-gray-900 dark:text-white">O-Way PRO</h2>
+                <p class="text-xs text-gray-500">Business Tracker</p>
+            </div>
+            <div class="flex-1 overflow-y-auto py-2">
+                <button onclick="navigate('home')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span>ပင်မစာမျက်နှာ (Home)</span>
+                </button>
+                <button onclick="navigate('calendar')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <span>ပြက္ခဒိန်အမြတ် (Calendar)</span>
+                </button>
+                <button onclick="navigate('fund')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>ရန်ပုံငွေ (Fund)</span>
+                </button>
+                <button onclick="navigate('roi')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    <span>အရင်းကျေဇယား (ROI)</span>
+                </button>
+                <button onclick="navigate('gps')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span>GPS Tracking</span>
+                </button>
+                <button onclick="navigate('about')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>About</span>
+                </button>
+            </div>
+            <div class="p-4 border-t border-gray-100 dark:border-white/5">
+                <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-4 py-2.5 bg-gray-100 dark:bg-surfaceLight rounded-xl text-sm active-scale">
+                    <span>Dark/Light Mode</span>
+                    <svg id="themeIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"></svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Header -->
+        <header class="glass-header bg-white/80 dark:bg-black/80 border-b border-gray-200 dark:border-white/5 px-4 py-3 flex justify-between items-center sticky top-0 z-10">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleSidebar()" class="p-1.5 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 rounded-lg active-scale transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <h1 id="headerTitle" class="text-lg font-bold text-gray-900 dark:text-white transition-all">ပင်မစာမျက်နှာ</h1>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 overflow-y-auto pb-24 px-5 pt-4 scroll-smooth">
+            
+            <!-- VIEW: HOME -->
+            <main id="view-home" class="view-section active">
+                <div class="mb-6 mt-2">
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">ယနေ့ အသားတင်အမြတ်</p>
+                    <div class="flex items-baseline gap-1">
+                        <h2 class="text-4xl font-bold text-gray-900 dark:text-white tracking-tight" id="todayProfit">0</h2>
+                        <span class="text-lg text-emerald-600 dark:text-primary font-bold">Ks</span>
+                    </div>
+                </div>
+                
+                <!-- Mini Summary Table -->
+                <div class="bg-white dark:bg-surface rounded-2xl p-4 border border-gray-200 dark:border-white/5 mb-6 shadow-sm">
+                    <table class="w-full text-left text-xs md:text-sm">
+                        <thead>
+                            <tr class="text-gray-500 dark:text-gray-500 border-b border-gray-100 dark:border-gray-800">
+                                <th class="pb-2 font-normal">ကာလ</th>
+                                <th class="pb-2 font-normal text-right">အမြတ် (Ks)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                            <tr>
+                                <td class="py-2.5 font-bold text-gray-700 dark:text-gray-300">ယခုတစ်ပတ်</td>
+                                <td class="py-2.5 text-right font-bold text-emerald-600 dark:text-primary" id="weekProfit">0</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 font-bold text-gray-700 dark:text-gray-300">ယခုလ</td>
+                                <td class="py-2.5 text-right font-bold text-emerald-600 dark:text-primary" id="monthProfit">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div>
+                    <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 mb-4 tracking-wide">မှတ်တမ်းများ</h3>
+                    <div id="historyList" class="space-y-3"></div>
+                    <div id="emptyState" class="hidden flex-col items-center justify-center py-12 opacity-50">
+                        <svg class="w-16 h-16 text-gray-400 dark:text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <p class="text-sm text-gray-500">မှတ်တမ်း မရှိသေးပါ။</p>
+                    </div>
+                </div>
+                
+                <!-- FAB (Fixed to open fresh form) -->
+                <button onclick="openNewTripModal()" class="fixed bottom-6 right-1/2 translate-x-[90px] md:translate-x-[180px] w-14 h-14 bg-emerald-500 dark:bg-primary text-white dark:text-black rounded-full flex items-center justify-center shadow-lg dark:shadow-neon-strong active-scale z-20">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                </button>
+            </main>
+            <!-- VIEW: CALENDAR -->
+            <main id="view-calendar" class="view-section">
+                <div class="bg-white dark:bg-surface rounded-2xl p-4 border border-gray-200 dark:border-white/5 shadow-sm text-center">
+                    <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-1" id="calMonthDisplay">Month Year</h2>
+                    <p class="text-xs text-gray-500 mb-4">ရက်အလိုက် အမြတ်/အရှုံး ပြက္ခဒိန်</p>
+                    <div class="grid grid-cols-7 gap-1 text-[10px] font-bold text-gray-400 mb-2">
+                        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                    </div>
+                    <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
+                    <div class="flex justify-center gap-4 mt-4 text-[10px]">
+                        <span class="flex items-center gap-1"><div class="w-2 h-2 bg-emerald-500 rounded-full"></div> အမြတ်</span>
+                        <span class="flex items-center gap-1"><div class="w-2 h-2 bg-danger rounded-full"></div> အရှုံး</span>
+                    </div>
+                </div>
+            </main>
+            
+            <!-- VIEW: FUND -->
+            <main id="view-fund" class="view-section">
+                <div class="flex justify-between items-end mb-4 px-2">
+                    <div>
+                        <p class="text-xs text-gray-500">စုစုပေါင်း အသားတင်အမြတ်</p>
+                        <p class="text-xl font-bold text-gray-900 dark:text-white" id="fundTotalProfit">0 Ks</p>
+                    </div>
+                </div>
+                
+                <div class="bg-emerald-50 dark:bg-primary/5 rounded-2xl p-6 border border-emerald-200 dark:border-primary/20 shadow-sm dark:shadow-neon relative overflow-hidden text-center mb-6">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-emerald-200 dark:bg-primary/20 rounded-full blur-2xl"></div>
+                    <p class="text-sm text-emerald-700 dark:text-primary/80 mb-2">လက်ကျန် ရန်ပုံငွေ (၁၀%)</p>
+                    <h2 class="text-3xl font-bold text-emerald-600 dark:text-primary mb-2" id="reserveFund">0 Ks</h2>
+                    <p class="text-xs text-gray-500 mb-4">အရေးပေါ်ကိစ္စများ၊ အပိုပစ္စည်းဝယ်ယူရန်</p>
+                    
+                    <button onclick="openFundModal()" class="mx-auto bg-emerald-600 dark:bg-primary text-white dark:text-black text-sm font-bold py-2 px-6 rounded-full active-scale flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4m8-8v16"></path></svg>
+                        ရန်ပုံငွေ သုံးမည်
+                    </button>
+                </div>
+
+                <div>
+                    <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 mb-3">ရန်ပုံငွေ သုံးစွဲမှုမှတ်တမ်း</h3>
+                    <div id="fundList" class="space-y-2"></div>
+                    <div id="emptyFundState" class="hidden text-center py-6 opacity-50">
+                        <p class="text-xs text-gray-500">သုံးစွဲထားခြင်း မရှိသေးပါ။</p>
+                    </div>
+                </div>
+            </main>
+
+            <!-- VIEW: ROI Tracker -->
+            <main id="view-roi" class="view-section">
+                <div class="bg-white dark:bg-surface rounded-2xl p-5 border border-gray-200 dark:border-white/5 shadow-sm">
+                    <h3 class="text-sm font-bold text-gray-700 dark:text-gray-300 mb-4">အရင်းကျေရန် ပြကွက်</h3>
+                    <div id="roiSetup" class="space-y-3 hidden">
+                        <label class="block text-xs text-gray-500">ဝယ်ယူခဲ့သည့် တန်ဖိုး (Ks)</label>
+                        <input type="number" id="capitalInput" placeholder="ဥပမာ - 5000000" class="input-clean p-2 rounded">
+                        <button onclick="saveCapital()" class="w-full bg-gray-800 dark:bg-white text-white dark:text-black font-bold py-2 rounded-lg text-sm active-scale">သိမ်းမည်</button>
+                    </div>
+                    <div id="roiDisplay" class="hidden">
+                        <div class="flex justify-between text-xs text-gray-500 mb-2">
+                            <span>အရင်း: <span id="roiCapital" class="text-gray-900 dark:text-white font-bold">0</span></span>
+                            <span>ရရှိပြီး: <span id="roiEarned" class="text-emerald-600 dark:text-primary font-bold">0</span></span>
+                        </div>
+                        <div class="w-full h-4 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden relative">
+                            <div id="roiBar" class="h-full bg-emerald-500 dark:bg-primary transition-all duration-1000 w-0"></div>
+                        </div>
+                        <p class="text-center text-sm font-bold mt-3 text-gray-700 dark:text-gray-300"><span id="roiPercent">0</span>% အရင်းကျေပါပြီ</p>
+                        <button onclick="resetCapital()" class="mt-6 text-[10px] text-gray-400 underline w-full text-center">အရင်းငွေ ပြင်ဆင်ရန်</button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- VIEW: GPS -->
+            <main id="view-gps" class="view-section text-center py-20">
+                <div class="w-20 h-20 bg-gray-200 dark:bg-surfaceLight rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
+                    <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </div>
+                <h2 class="text-xl font-bold text-gray-900 dark:text-white">GPS Tracking</h2>
+                <p class="text-sm text-emerald-600 dark:text-primary mt-2 font-bold">Coming Soon...</p>
+            </main>
+
+            <!-- VIEW: ABOUT -->
+            <main id="view-about" class="view-section text-center py-10">
+                <div class="w-20 h-20 bg-emerald-100 dark:bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-emerald-300 dark:border-primary/20">
+                    <svg class="w-10 h-10 text-emerald-600 dark:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">O-Way PRO</h2>
+                <p class="text-sm text-gray-500 mb-6">Version 2.0.0</p>
+                
+                <div class="inline-block bg-white dark:bg-surface border border-gray-200 dark:border-white/5 rounded-xl p-4 shadow-sm">
+                    <p class="text-xs text-gray-500 mb-1">Developed & Designed by</p>
+                    <p class="text-lg font-bold text-emerald-600 dark:text-primary">Swan Thit Naung</p>
+                </div>
+
+                <div class="mt-8 text-xs text-gray-400 px-6 space-y-4">
+                    <p>Designed specially for Auto-rickshaw (အိုးဝေ) drivers in Myanmar to track daily income, analyze profits, and recover investments.</p>
+                </div>
+            </main>
+
+        </div>
+    </div>
+    <!-- Modals -->
+    <!-- Trip Form Modal -->
+    <div id="modalOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden fade-in" onclick="closeModal(event)">
+        <div id="bottomSheet" class="absolute bottom-0 left-0 right-0 bg-white dark:bg-surface rounded-t-3xl p-6 border-t border-gray-200 dark:border-white/10 shadow-2xl z-50 transform transition-transform duration-500 ease-spring w-full max-w-md mx-auto h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-5">
+                <div class="w-8"></div>
+                <div class="w-12 h-1 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto"></div>
+                <!-- Added Close Button for better UX -->
+                <button onclick="closeModal(null, true)" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-surfaceLight flex items-center justify-center text-gray-500 hover:text-danger active-scale">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <h2 id="formTitle" class="text-xl font-bold text-gray-900 dark:text-white mb-5">ခရီးစဉ်အသစ်</h2>
+            
+            <form id="tripForm" class="space-y-4 pb-10">
+                <div class="grid grid-cols-2 gap-4">
+                    <div><label class="block text-xs text-gray-500">ရက်စွဲ</label><input type="date" id="date" required class="input-clean text-sm"></div>
+                    <div><label class="block text-xs text-gray-500">ကြာချိန်</label><input type="text" id="duration" placeholder="၁ နာရီ" required class="input-clean text-sm"></div>
+                </div>
+                <div><label class="block text-xs text-gray-500">ငှားရမ်းသူ အမည်</label><input type="text" id="customerName" placeholder="ဥပမာ - ကိုအောင်" class="input-clean text-sm"></div>
+                <div><label class="block text-xs text-gray-500">ခရီးစဉ် (Route)</label><input type="text" id="route" placeholder="မြို့မဈေး မှ ဘူတာကြီး" required class="input-clean text-sm"></div>
+                <div><label class="block text-xs text-emerald-600 dark:text-primary">ဝင်ငွေ (ကျပ်)</label><input type="number" id="income" required class="input-clean text-lg font-bold text-emerald-600 dark:text-primary"></div>
+                
+                <div class="p-3 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-100 dark:border-white/10 space-y-3">
+                    <p class="text-xs font-bold text-danger">အသုံးစရိတ်များ</p>
+                    <div><label class="block text-[11px] text-gray-500">ဆီဖိုး</label><input type="number" id="fuel" min="0" value="0" class="input-clean text-sm text-danger"></div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div><label class="block text-[11px] text-gray-500">အခြားစရိတ်ငွေ</label><input type="number" id="maintenance" min="0" value="0" class="input-clean text-sm text-danger"></div>
+                        <div><label class="block text-[11px] text-gray-500">အကြောင်းပြချက်</label><input type="text" id="maintenanceReason" placeholder="ဥပမာ- ဘီးပေါက်" class="input-clean text-sm"></div>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-emerald-500 dark:bg-primary text-white dark:text-black font-bold py-3.5 rounded-xl mt-4 active-scale flex items-center justify-center">
+                    <span id="submitBtnText">သိမ်းဆည်းမည်</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Fund Expense Modal -->
+    <div id="fundModalOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden fade-in" onclick="closeFundModal(event)">
+        <div id="fundBottomSheet" class="absolute bottom-0 left-0 right-0 bg-white dark:bg-surface rounded-t-3xl p-6 border-t border-gray-200 dark:border-white/10 shadow-2xl z-50 transform transition-transform duration-500 ease-spring w-full max-w-md mx-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-5">
+                <div class="w-8"></div>
+                <div class="w-12 h-1 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto"></div>
+                <!-- Added Close Button -->
+                <button onclick="closeFundModal(null, true)" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-surfaceLight flex items-center justify-center text-gray-500 hover:text-danger active-scale">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-5">ရန်ပုံငွေ သုံးစွဲမည်</h2>
+            
+            <form id="fundForm" class="space-y-4 pb-6">
+                <div>
+                    <label class="block text-xs text-gray-500">အကြောင်းပြချက် / ပစ္စည်းအမည်</label>
+                    <input type="text" id="fundReason" placeholder="ဥပမာ - တာယာအသစ်လဲခြင်း" required class="input-clean text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500">ကျသင့်ငွေ (ကုန်ကျစရိတ်)</label>
+                    <input type="number" id="fundCost" min="1" placeholder="0" required class="input-clean text-lg font-bold text-danger">
+                </div>
+                <button type="submit" class="w-full bg-gray-900 dark:bg-white text-white dark:text-black font-bold py-3.5 rounded-xl mt-4 active-scale">
+                    ထုတ်သုံးမည်
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Dialog -->
+    <div id="confirmDialog" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center fade-in px-4">
+        <div class="bg-white dark:bg-surface border border-gray-200 dark:border-white/10 rounded-2xl p-6 w-full max-w-sm shadow-2xl">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">ဖျက်ရန် သေချာပါသလား?</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">ဤမှတ်တမ်းကို ဖျက်လိုက်ပါက ပြန်လည်ရယူနိုင်မည် မဟုတ်ပါ။</p>
+            <div class="flex gap-3">
+                <button onclick="closeConfirm()" class="flex-1 py-3 rounded-xl bg-gray-100 dark:bg-surfaceLight text-gray-700 dark:text-white text-sm font-bold active-scale">မလုပ်ပါ</button>
+                <button id="confirmActionBtn" class="flex-1 py-3 rounded-xl bg-danger text-white text-sm font-bold active-scale">ဖျက်မည်</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-gray-800 dark:bg-surfaceLight border border-gray-700 dark:border-white/10 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 z-50 transition-all duration-300 opacity-0 translate-y-[-20px] pointer-events-none">
+        <span id="toastMsg" class="text-sm">အောင်မြင်ပါသည်</span>
+    </div>
+    
+    <script>
+        // Data State
+        let trips = JSON.parse(localStorage.getItem('oway_pro_trips')) || [];
+        let fundExpenses = JSON.parse(localStorage.getItem('oway_pro_fund_expenses')) || [];
+        
+        let tripToDelete = null;
+        let fundToDelete = null;
+        let editingId = null;
+        const fmt = (num) => Number(num).toLocaleString('en-US');
+
+        // Utils: Get Local Date (YYYY-MM-DD) carefully preserving User's Timezone
+        const getLocalYYYYMMDD = (date = new Date()) => {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        };
+
+        // Init Default Date (Fixed bug: using local date instead of UTC string)
+        document.getElementById('date').value = getLocalYYYYMMDD();
+
+        // --- Theme ---
+        const themeIcon = document.getElementById('themeIcon');
+        const updateThemeIcon = () => {
+            themeIcon.innerHTML = document.documentElement.classList.contains('dark') 
+                ? `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>` 
+                : `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>`;
+        };
+        updateThemeIcon();
+        const toggleTheme = () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+            updateThemeIcon();
+        };
+        // --- Navigation (Smooth) ---
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const toggleSidebar = () => {
+            if(sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebarOverlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                sidebarOverlay.classList.add('hidden');
+            }
+        };
+
+        const viewTitles = { 'home': 'ပင်မစာမျက်နှာ', 'calendar': 'ပြက္ခဒိန်အမြတ်', 'fund': 'ရန်ပုံငွေ', 'roi': 'အရင်းကျေဇယား', 'gps': 'GPS Tracking', 'about': 'About' };
+
+        const navigate = (viewId) => {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            // Trigger reflow for animation restart
+            void document.getElementById('view-' + viewId).offsetWidth; 
+            document.getElementById('view-' + viewId).classList.add('active');
+            document.getElementById('headerTitle').innerText = viewTitles[viewId];
+            toggleSidebar();
+            
+            if(viewId === 'calendar') renderCalendar();
+            if(viewId === 'roi') renderROI();
+            if(viewId === 'fund') updateFundUI();
+        };
+
+        // --- Utils & Dates ---
+        const getWeekNumber = (d) => {
+            d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+            d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay()||7));
+            return Math.ceil((((d - new Date(Date.UTC(d.getUTCFullYear(),0,1))) / 86400000) + 1)/7);
+        };
+
+        // --- Core UI Update (Home & Global Stats) ---
+        const updateUI = () => {
+            const todayStr = getLocalYYYYMMDD();
+            const currentWeekStr = `${new Date().getFullYear()}-W${getWeekNumber(new Date())}`;
+            const currentMonthStr = todayStr.substring(0, 7);
+
+            let tProfit = 0, wPro = 0, mPro = 0;
+            const historyList = document.getElementById('historyList');
+            historyList.innerHTML = '';
+            
+            if (trips.length === 0) document.getElementById('emptyState').classList.remove('hidden');
+            else document.getElementById('emptyState').classList.add('hidden');
+
+            const sortedTrips = [...trips].sort((a, b) => new Date(b.date) - new Date(a.date) || b.id - a.id);
+
+            sortedTrips.forEach(trip => {
+                const inc = Number(trip.income);
+                const expenses = Number(trip.fuel) + Number(trip.maintenance);
+                const net = inc - expenses;
+                const tripDate = new Date(trip.date);
+
+                if (trip.date === todayStr) tProfit += net;
+                if (`${tripDate.getFullYear()}-W${getWeekNumber(tripDate)}` === currentWeekStr) wPro += net;
+                if (trip.date.startsWith(currentMonthStr)) mPro += net;
+
+                const options = { weekday: 'short', month: 'short', day: 'numeric' };
+                const dateDisplay = tripDate.toLocaleDateString('en-US', options); 
+                const customerDisplay = trip.customerName ? `👤 ${trip.customerName} | ` : '';
+                const isPositive = net >= 0;
+                
+                let reasonHtml = trip.maintenance > 0 ? ` <span class="text-[10px] text-gray-400">(${trip.maintenanceReason || 'အခြား'})</span>` : '';
+
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-surfaceLight rounded-2xl p-4 border border-gray-200 dark:border-white/5 relative flex flex-col gap-2 shadow-sm dark:shadow-none";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div class="pr-16">
+                            <h4 class="text-gray-900 dark:text-white font-bold truncate text-sm md:text-base">${trip.route}</h4>
+                            <div class="flex items-center gap-1 mt-1 text-[11px] text-gray-500">
+                                <span class="font-medium text-emerald-600 dark:text-primary">${customerDisplay}</span>
+                                <span>${dateDisplay}</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-sm ${isPositive ? 'text-emerald-600 dark:text-primary' : 'text-danger'}">${isPositive ? '+' : ''}${fmt(net)}</p>
+                            <p class="text-[10px] text-gray-500 mt-0.5">အသားတင်</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1 mt-1 pt-3 border-t border-gray-100 dark:border-white/5">
+                        <div class="flex gap-3 text-[11px]">
+                            <div class="text-gray-500">ဝင်ငွေ: <span class="text-gray-800 dark:text-white font-medium">${fmt(inc)}</span></div>
+                            <div class="text-gray-500">ဆီ: <span class="text-danger font-medium">${fmt(trip.fuel)}</span></div>
+                        </div>
+                        ${trip.maintenance > 0 ? `<div class="text-[11px] text-gray-500">အခြားစရိတ်: <span class="text-danger font-medium">${fmt(trip.maintenance)}</span>${reasonHtml}</div>` : ''}
+                    </div>
+                    <div class="absolute top-3 right-3 flex gap-1">
+                        <button onclick="editTrip(${trip.id})" class="text-gray-400 hover:text-blue-500 p-1.5 active-scale"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>
+                        <button onclick="requestDelete('trip', ${trip.id})" class="text-gray-400 hover:text-danger p-1.5 active-scale"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
+                    </div>
+                `;
+                historyList.appendChild(card);
+            });
+
+            document.getElementById('todayProfit').innerText = fmt(tProfit);
+            document.getElementById('weekProfit').innerText = fmt(wPro);
+            document.getElementById('monthProfit').innerText = fmt(mPro);
+            
+            updateFundUI(); // Update fund whenever UI updates
+        };
+
+        // --- Fund System Logic ---
+        const updateFundUI = () => {
+            let totalLifeProfit = 0;
+            trips.forEach(t => { totalLifeProfit += (Number(t.income) - (Number(t.fuel) + Number(t.maintenance))); });
+            
+            // Generate 10% of strictly positive cumulative profit
+            const fundGenerated = totalLifeProfit > 0 ? (totalLifeProfit * 0.10) : 0;
+            
+            let totalFundSpent = 0;
+            const fundList = document.getElementById('fundList');
+            fundList.innerHTML = '';
+
+            if(fundExpenses.length === 0) {
+                document.getElementById('emptyFundState').classList.remove('hidden');
+            } else {
+                document.getElementById('emptyFundState').classList.add('hidden');
+            }
+
+            const sortedFunds = [...fundExpenses].sort((a, b) => b.id - a.id);
+            sortedFunds.forEach(exp => {
+                totalFundSpent += Number(exp.cost);
+                const options = { month: 'short', day: 'numeric', year: 'numeric' };
+                const dateDisplay = new Date(exp.id).toLocaleDateString('en-US', options); 
+                
+                const fCard = document.createElement('div');
+                fCard.className = "flex justify-between items-center bg-white dark:bg-surfaceLight p-3 rounded-xl border border-gray-100 dark:border-white/5 shadow-sm";
+                fCard.innerHTML = `
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-800 dark:text-white">${exp.reason}</h4>
+                        <p class="text-[10px] text-gray-500">${dateDisplay}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-danger font-bold text-sm">-${fmt(exp.cost)}</span>
+                        <button onclick="requestDelete('fund', ${exp.id})" class="text-gray-400 hover:text-danger p-1 active-scale"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
+                    </div>
+                `;
+                fundList.appendChild(fCard);
+            });
+
+            const currentFund = fundGenerated - totalFundSpent;
+            document.getElementById('fundTotalProfit').innerText = fmt(totalLifeProfit) + ' Ks';
+            document.getElementById('reserveFund').innerText = fmt(Math.floor(currentFund)) + ' Ks';
+        };
+        // --- Modals Logic (Trip) ---
+        const modalOverlay = document.getElementById('modalOverlay');
+        const bottomSheet = document.getElementById('bottomSheet');
+        
+        // Fixed: Ensure a new form is cleanly opened
+        const openNewTripModal = () => {
+            resetForm();
+            openModal();
+        }
+
+        const openModal = () => {
+            modalOverlay.classList.remove('hidden');
+            bottomSheet.classList.remove('slide-down');
+            bottomSheet.classList.add('slide-up');
+        };
+        
+        const closeModal = (e, forceClose = false) => {
+            // Close if triggered by overlay click OR explicit forceClose (X button)
+            if (!forceClose && e && e.target !== modalOverlay) return;
+            bottomSheet.classList.remove('slide-up');
+            bottomSheet.classList.add('slide-down');
+            setTimeout(() => { modalOverlay.classList.add('hidden'); resetForm(); }, 400);
+        };
+        
+        const resetForm = () => {
+            editingId = null;
+            document.getElementById('formTitle').innerText = 'ခရီးစဉ်အသစ်';
+            document.getElementById('submitBtnText').innerText = 'သိမ်းဆည်းမည်';
+            const curDate = document.getElementById('date').value;
+            document.getElementById('tripForm').reset();
+            document.getElementById('date').value = curDate || getLocalYYYYMMDD();
+            document.getElementById('fuel').value = 0; document.getElementById('maintenance').value = 0;
+        };
+
+        document.getElementById('tripForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const payload = {
+                date: document.getElementById('date').value,
+                duration: document.getElementById('duration').value,
+                customerName: document.getElementById('customerName').value,
+                route: document.getElementById('route').value,
+                income: Number(document.getElementById('income').value) || 0,
+                fuel: Number(document.getElementById('fuel').value) || 0,
+                maintenance: Number(document.getElementById('maintenance').value) || 0,
+                maintenanceReason: document.getElementById('maintenanceReason').value || ''
+            };
+            if (editingId) {
+                const index = trips.findIndex(t => t.id === editingId);
+                if (index > -1) trips[index] = { ...payload, id: editingId };
+                showToast('ပြင်ဆင်မှု သိမ်းဆည်းပြီးပါပြီ');
+            } else {
+                trips.push({ ...payload, id: Date.now() });
+                showToast('မှတ်တမ်း သိမ်းဆည်းပြီးပါပြီ');
+            }
+            localStorage.setItem('oway_pro_trips', JSON.stringify(trips));
+            updateUI(); 
+            closeModal(null, true); // explicitly close without event
+        });
+
+        const editTrip = (id) => {
+            const trip = trips.find(t => t.id === id);
+            if (!trip) return;
+            editingId = id;
+            document.getElementById('formTitle').innerText = 'မှတ်တမ်း ပြင်ဆင်ရန်';
+            document.getElementById('submitBtnText').innerText = 'ပြင်ဆင်မည်';
+            document.getElementById('date').value = trip.date; document.getElementById('duration').value = trip.duration;
+            document.getElementById('customerName').value = trip.customerName || ''; document.getElementById('route').value = trip.route;
+            document.getElementById('income').value = trip.income; document.getElementById('fuel').value = trip.fuel || 0;
+            document.getElementById('maintenance').value = trip.maintenance || 0; document.getElementById('maintenanceReason').value = trip.maintenanceReason || '';
+            openModal();
+        };
+
+        // --- Modals Logic (Fund) ---
+        const fundModalOverlay = document.getElementById('fundModalOverlay');
+        const fundBottomSheet = document.getElementById('fundBottomSheet');
+        const openFundModal = () => {
+            document.getElementById('fundForm').reset();
+            fundModalOverlay.classList.remove('hidden');
+            fundBottomSheet.classList.remove('slide-down');
+            fundBottomSheet.classList.add('slide-up');
+        };
+        
+        const closeFundModal = (e, forceClose = false) => {
+            if (!forceClose && e && e.target !== fundModalOverlay) return;
+            fundBottomSheet.classList.remove('slide-up');
+            fundBottomSheet.classList.add('slide-down');
+            setTimeout(() => { fundModalOverlay.classList.add('hidden'); }, 400);
+        };
+        
+        document.getElementById('fundForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const exp = {
+                id: Date.now(),
+                reason: document.getElementById('fundReason').value,
+                cost: Number(document.getElementById('fundCost').value) || 0
+            };
+            fundExpenses.push(exp);
+            localStorage.setItem('oway_pro_fund_expenses', JSON.stringify(fundExpenses));
+            updateFundUI(); 
+            closeFundModal(null, true); 
+            showToast('ရန်ပုံငွေ သုံးစွဲမှု မှတ်တမ်းတင်ပြီးပါပြီ');
+        });
+
+        // --- Delete Logic ---
+        const confirmDialog = document.getElementById('confirmDialog');
+        let deleteType = ''; 
+        
+        const requestDelete = (type, id) => {
+            deleteType = type;
+            if(type === 'trip') tripToDelete = id;
+            if(type === 'fund') fundToDelete = id;
+            confirmDialog.classList.remove('hidden'); confirmDialog.classList.add('flex');
+        };
+        const closeConfirm = () => {
+            confirmDialog.classList.add('hidden'); confirmDialog.classList.remove('flex');
+            tripToDelete = null; fundToDelete = null; deleteType = '';
+        };
+        document.getElementById('confirmActionBtn').addEventListener('click', () => {
+            if (deleteType === 'trip' && tripToDelete) {
+                trips = trips.filter(t => t.id !== tripToDelete);
+                localStorage.setItem('oway_pro_trips', JSON.stringify(trips));
+                updateUI(); showToast('မှတ်တမ်း ဖျက်ပြီးပါပြီ');
+            } else if (deleteType === 'fund' && fundToDelete) {
+                fundExpenses = fundExpenses.filter(f => f.id !== fundToDelete);
+                localStorage.setItem('oway_pro_fund_expenses', JSON.stringify(fundExpenses));
+                updateFundUI(); showToast('ဖျက်ပြီးပါပြီ');
+            }
+            closeConfirm();
+        });
+
+        // --- Calendar & ROI logic ---
+        const renderCalendar = () => {
+            const today = new Date();
+            const grid = document.getElementById('calendarGrid');
+            document.getElementById('calMonthDisplay').innerText = today.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+            const firstDay = new Date(today.getFullYear(), today.getMonth(), 1).getDay();
+            const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+            
+            const profitMap = {};
+            trips.forEach(t => {
+                if(t.date.startsWith(`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`)) {
+                    profitMap[t.date] = (profitMap[t.date] || 0) + (Number(t.income) - (Number(t.fuel) + Number(t.maintenance)));
+                }
+            });
+
+            let gridHTML = '';
+            for(let i=0; i<firstDay; i++) gridHTML += `<div class="aspect-square"></div>`;
+            
+            for(let d=1; d<=daysInMonth; d++) {
+                const dateStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+                const p = profitMap[dateStr];
+                
+                let bg = 'bg-gray-100 dark:bg-surfaceLight text-gray-500'; let val = '-';
+                if(p !== undefined) {
+                    if(p > 0) { bg = 'bg-emerald-100 dark:bg-primary/20 text-emerald-700 dark:text-primary'; val = '+' + (p/1000).toFixed(1) + 'K'; }
+                    else if(p < 0) { bg = 'bg-red-100 dark:bg-red-900/30 text-danger'; val = (p/1000).toFixed(1) + 'K'; }
+                    else { bg = 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'; val = '0'; }
+                }
+                const isToday = (dateStr === getLocalYYYYMMDD()) ? 'ring-2 ring-emerald-500 dark:ring-primary ring-offset-2 dark:ring-offset-dark' : '';
+                gridHTML += `<div class="aspect-square rounded-lg flex flex-col items-center justify-center ${bg} ${isToday} transition-all"><span class="text-[11px] font-bold">${d}</span><span class="text-[8px] mt-0.5">${val}</span></div>`;
+            }
+            grid.innerHTML = gridHTML;
+        };
+
+        const renderROI = () => {
+            const capStr = localStorage.getItem('oway_pro_investment');
+            if(!capStr) {
+                document.getElementById('roiSetup').classList.remove('hidden'); document.getElementById('roiDisplay').classList.add('hidden');
+            } else {
+                document.getElementById('roiSetup').classList.add('hidden'); document.getElementById('roiDisplay').classList.remove('hidden');
+                let earned = 0;
+                trips.forEach(t => earned += (Number(t.income) - (Number(t.fuel) + Number(t.maintenance))));
+                earned = earned > 0 ? earned : 0;
+                let percent = (earned / Number(capStr)) * 100;
+                if(percent > 100) percent = 100;
+
+                document.getElementById('roiCapital').innerText = fmt(capStr); document.getElementById('roiEarned').innerText = fmt(earned);
+                document.getElementById('roiPercent').innerText = percent.toFixed(1);
+                setTimeout(() => { document.getElementById('roiBar').style.width = percent + '%'; }, 100);
+            }
+        };
+        const saveCapital = () => {
+            const val = document.getElementById('capitalInput').value;
+            if(val > 0) { localStorage.setItem('oway_pro_investment', val); renderROI(); showToast('သိမ်းဆည်းပြီးပါပြီ'); }
+        };
+        const resetCapital = () => { localStorage.removeItem('oway_pro_investment'); renderROI(); };
+
+        // Utils
+        const showToast = (msg) => {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.style.opacity = '1'; toast.style.transform = 'translate(-50%, 0)';
+            setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translate(-50%, -20px)'; }, 2500);
+        };
+
+        updateUI();
+    </script>
+</body>
+</html>
