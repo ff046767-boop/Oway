@@ -75,14 +75,25 @@
         /* Touch feedback */
         .active-scale { transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1); }
         .active-scale:active { transform: scale(0.94); }
+
+        /* Print Layout */
+        @media print {
+            body { background: white !important; color: black !important; overflow: visible !important; height: auto !important; }
+            .no-print { display: none !important; }
+            #printArea { display: block !important; }
+        }
     </style>
 </head>
 <body class="bg-gray-100 dark:bg-dark text-gray-800 dark:text-gray-300 antialiased h-screen w-full flex justify-center overflow-hidden">
 
-    <div class="w-full max-w-md h-full relative flex flex-col bg-gray-50 dark:bg-dark overflow-hidden shadow-2xl transition-colors duration-500">
+    <!-- Hidden Printable Report Area -->
+    <div id="printArea" class="hidden p-6 bg-white text-black w-full"></div>
+
+    <div class="no-print w-full max-w-md h-full relative flex flex-col bg-gray-50 dark:bg-dark overflow-hidden shadow-2xl transition-colors duration-500">
         
         <!-- Sidebar Menu Overlay -->
         <div id="sidebarOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden fade-in" onclick="toggleSidebar()"></div>
+        
         <!-- Sidebar Drawer -->
         <div id="sidebar" class="fixed top-0 left-0 bottom-0 w-64 bg-white/95 dark:bg-surface/95 backdrop-blur-xl border-r border-gray-200 dark:border-white/5 z-50 transform -translate-x-full transition-transform duration-400 ease-spring shadow-2xl flex flex-col">
             <div class="p-6 pb-4 border-b border-gray-100 dark:border-white/5">
@@ -93,28 +104,32 @@
                 <p class="text-xs text-gray-500">Business Tracker</p>
             </div>
             <div class="flex-1 overflow-y-auto py-2">
-                <button onclick="navigate('home')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <button onclick="navigate('home')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
                     <span>ပင်မစာမျက်နှာ (Home)</span>
                 </button>
-                <button onclick="navigate('calendar')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                <button onclick="navigate('calendar')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                     <span>ပြက္ခဒိန်အမြတ် (Calendar)</span>
                 </button>
-                <button onclick="navigate('fund')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <button onclick="navigate('fund')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     <span>ရန်ပုံငွေ (Fund)</span>
                 </button>
-                <button onclick="navigate('roi')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                <button onclick="navigate('roi')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
                     <span>အရင်းကျေဇယား (ROI)</span>
                 </button>
-                <button onclick="navigate('gps')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                <button onclick="navigate('export')" class="w-full flex items-center gap-3 px-6 py-3.5 text-emerald-700 dark:text-primary font-bold hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span>မှတ်တမ်းထုတ်ယူရန် (Export)</span>
+                </button>
+                <button onclick="navigate('gps')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                     <span>GPS Tracking</span>
                 </button>
-                <button onclick="navigate('about')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <button onclick="navigate('about')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     <span>About</span>
                 </button>
             </div>
@@ -134,6 +149,10 @@
                 </button>
                 <h1 id="headerTitle" class="text-lg font-bold text-gray-900 dark:text-white transition-all">ပင်မစာမျက်နှာ</h1>
             </div>
+            <button onclick="navigate('export', true)" title="Download / Export Data" class="p-2 text-emerald-600 dark:text-primary hover:bg-emerald-50 dark:hover:bg-primary/10 rounded-xl active-scale transition-colors flex items-center gap-1 text-xs font-bold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span>Export</span>
+            </button>
         </header>
 
         <!-- Main Content Area -->
@@ -172,23 +191,34 @@
                 </div>
                 
                 <div>
-                    <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 mb-4 tracking-wide">မှတ်တမ်းများ</h3>
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 tracking-wide">မှတ်တမ်းများ (<span id="tripCountBadge">0</span>)</h3>
+                    </div>
                     <div id="historyList" class="space-y-3"></div>
-                    <div id="emptyState" class="hidden flex-col items-center justify-center py-12 opacity-50">
+                    <div id="emptyState" class="hidden flex flex-col items-center justify-center py-12 opacity-50">
                         <svg class="w-16 h-16 text-gray-400 dark:text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                         <p class="text-sm text-gray-500">မှတ်တမ်း မရှိသေးပါ။</p>
                     </div>
                 </div>
                 
-                <!-- FAB (Fixed to open fresh form) -->
-                <button onclick="openNewTripModal()" class="fixed bottom-6 right-1/2 translate-x-[90px] md:translate-x-[180px] w-14 h-14 bg-emerald-500 dark:bg-primary text-white dark:text-black rounded-full flex items-center justify-center shadow-lg dark:shadow-neon-strong active-scale z-20">
+                <!-- FAB -->
+                <button onclick="openNewTripModal()" class="fixed bottom-6 right-6 md:right-[calc(50%-200px)] w-14 h-14 bg-emerald-500 dark:bg-primary text-white dark:text-black rounded-full flex items-center justify-center shadow-lg dark:shadow-neon-strong active-scale z-20">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
                 </button>
             </main>
+
             <!-- VIEW: CALENDAR -->
             <main id="view-calendar" class="view-section">
                 <div class="bg-white dark:bg-surface rounded-2xl p-4 border border-gray-200 dark:border-white/5 shadow-sm text-center">
-                    <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-1" id="calMonthDisplay">Month Year</h2>
+                    <div class="flex items-center justify-between mb-1 px-2">
+                        <button onclick="changeCalMonth(-1)" class="p-1.5 rounded-lg bg-gray-100 dark:bg-surfaceLight text-gray-600 dark:text-gray-300 active-scale">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        </button>
+                        <h2 class="text-lg font-bold text-gray-900 dark:text-white" id="calMonthDisplay">Month Year</h2>
+                        <button onclick="changeCalMonth(1)" class="p-1.5 rounded-lg bg-gray-100 dark:bg-surfaceLight text-gray-600 dark:text-gray-300 active-scale">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
                     <p class="text-xs text-gray-500 mb-4">ရက်အလိုက် အမြတ်/အရှုံး ပြက္ခဒိန်</p>
                     <div class="grid grid-cols-7 gap-1 text-[10px] font-bold text-gray-400 mb-2">
                         <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
@@ -254,6 +284,90 @@
                 </div>
             </main>
 
+            <!-- VIEW: EXPORT & BACKUP -->
+            <main id="view-export" class="view-section space-y-5">
+                <!-- Filter by Month -->
+                <div class="bg-white dark:bg-surface rounded-2xl p-4 border border-gray-200 dark:border-white/5 shadow-sm">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="text-xs font-bold text-gray-600 dark:text-gray-300">ထုတ်ယူမည့် ကာလ ရွေးချယ်ရန်</label>
+                        <span id="exportRecordCount" class="text-xs font-bold text-emerald-600 dark:text-primary">0 ခု</span>
+                    </div>
+                    <select id="exportFilterMonth" onchange="updateExportStats()" class="w-full bg-gray-100 dark:bg-surfaceLight text-gray-800 dark:text-white text-sm rounded-xl px-3 py-2.5 border border-gray-200 dark:border-white/10 focus:outline-none">
+                        <option value="ALL">မှတ်တမ်းအားလုံး (All Time)</option>
+                    </select>
+                </div>
+
+                <!-- 1. Excel / CSV Export -->
+                <div class="bg-white dark:bg-surface rounded-2xl p-5 border border-gray-200 dark:border-white/5 shadow-sm space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-primary/10 flex items-center justify-center text-emerald-600 dark:text-primary shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-gray-900 dark:text-white">Excel / CSV ဇယားဖိုင်</h3>
+                            <p class="text-[11px] text-gray-500">Excel, Google Sheets တို့ဖြင့် စနစ်တကျ ဖွင့်ကြည့်နိုင်သည်</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2 pt-2">
+                        <button onclick="exportTripsCSV()" class="w-full bg-emerald-600 dark:bg-primary text-white dark:text-black font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 active-scale">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            <span>ခရီးစဉ်မှတ်တမ်းများ Download (.CSV)</span>
+                        </button>
+                        <button onclick="exportFundsCSV()" class="w-full bg-gray-100 dark:bg-surfaceLight text-gray-800 dark:text-gray-200 font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 border border-gray-200 dark:border-white/10 active-scale">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            <span>ရန်ပုံငွေ သုံးစွဲမှုစာရင်း Download (.CSV)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Summary Report (Text & Print/PDF) -->
+                <div class="bg-white dark:bg-surface rounded-2xl p-5 border border-gray-200 dark:border-white/5 shadow-sm space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-gray-900 dark:text-white">အစီရင်ခံစာ စာရင်းချုပ် (Report)</h3>
+                            <p class="text-[11px] text-gray-500">ဝင်ငွေ/ထွက်ငွေ စုစုပေါင်းစာရင်းချုပ် ဖိုင်ထုတ်ယူရန်</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-2">
+                        <button onclick="exportSummaryTXT()" class="bg-blue-600 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 active-scale">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            <span>Text ဖိုင် (.TXT)</span>
+                        </button>
+                        <button onclick="printReport()" class="bg-gray-800 dark:bg-white text-white dark:text-black font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 active-scale">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                            <span>Print / PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Full JSON Backup & Restore -->
+                <div class="bg-white dark:bg-surface rounded-2xl p-5 border border-gray-200 dark:border-white/5 shadow-sm space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-500/10 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-gray-900 dark:text-white">Full Backup & Restore</h3>
+                            <p class="text-[11px] text-gray-500">ဖုန်းပြောင်းသုံးလျှင် Data အားလုံး ပြန်ထည့်နိုင်ရန်</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-2">
+                        <button onclick="exportFullBackupJSON()" class="bg-amber-500 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 active-scale">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            <span>Backup (.JSON)</span>
+                        </button>
+                        <label class="bg-gray-100 dark:bg-surfaceLight text-gray-800 dark:text-gray-200 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 border border-gray-200 dark:border-white/10 active-scale cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                            <span>Restore ဖိုင်ထည့်ရန်</span>
+                            <input type="file" id="restoreFileInput" accept=".json" class="hidden" onchange="restoreFromJSON(event)">
+                        </label>
+                    </div>
+                </div>
+            </main>
+
             <!-- VIEW: GPS -->
             <main id="view-gps" class="view-section text-center py-20">
                 <div class="w-20 h-20 bg-gray-200 dark:bg-surfaceLight rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
@@ -269,7 +383,7 @@
                     <svg class="w-10 h-10 text-emerald-600 dark:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                 </div>
                 <h2 class="text-2xl font-bold text-gray-900 dark:text-white">O-Way PRO</h2>
-                <p class="text-sm text-gray-500 mb-6">Version 2.0.0</p>
+                <p class="text-sm text-gray-500 mb-6">Version 2.1.0</p>
                 
                 <div class="inline-block bg-white dark:bg-surface border border-gray-200 dark:border-white/5 rounded-xl p-4 shadow-sm">
                     <p class="text-xs text-gray-500 mb-1">Developed & Designed by</p>
@@ -283,14 +397,14 @@
 
         </div>
     </div>
+
     <!-- Modals -->
     <!-- Trip Form Modal -->
-    <div id="modalOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden fade-in" onclick="closeModal(event)">
+    <div id="modalOverlay" class="no-print fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden fade-in" onclick="closeModal(event)">
         <div id="bottomSheet" class="absolute bottom-0 left-0 right-0 bg-white dark:bg-surface rounded-t-3xl p-6 border-t border-gray-200 dark:border-white/10 shadow-2xl z-50 transform transition-transform duration-500 ease-spring w-full max-w-md mx-auto h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
             <div class="flex justify-between items-center mb-5">
                 <div class="w-8"></div>
                 <div class="w-12 h-1 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto"></div>
-                <!-- Added Close Button for better UX -->
                 <button onclick="closeModal(null, true)" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-surfaceLight flex items-center justify-center text-gray-500 hover:text-danger active-scale">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
@@ -305,7 +419,7 @@
                 </div>
                 <div><label class="block text-xs text-gray-500">ငှားရမ်းသူ အမည်</label><input type="text" id="customerName" placeholder="ဥပမာ - ကိုအောင်" class="input-clean text-sm"></div>
                 <div><label class="block text-xs text-gray-500">ခရီးစဉ် (Route)</label><input type="text" id="route" placeholder="မြို့မဈေး မှ ဘူတာကြီး" required class="input-clean text-sm"></div>
-                <div><label class="block text-xs text-emerald-600 dark:text-primary">ဝင်ငွေ (ကျပ်)</label><input type="number" id="income" required class="input-clean text-lg font-bold text-emerald-600 dark:text-primary"></div>
+                <div><label class="block text-xs text-emerald-600 dark:text-primary">ဝင်ငွေ (ကျပ်)</label><input type="number" id="income" min="0" required class="input-clean text-lg font-bold text-emerald-600 dark:text-primary"></div>
                 
                 <div class="p-3 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-100 dark:border-white/10 space-y-3">
                     <p class="text-xs font-bold text-danger">အသုံးစရိတ်များ</p>
@@ -323,12 +437,11 @@
     </div>
 
     <!-- Fund Expense Modal -->
-    <div id="fundModalOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden fade-in" onclick="closeFundModal(event)">
+    <div id="fundModalOverlay" class="no-print fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden fade-in" onclick="closeFundModal(event)">
         <div id="fundBottomSheet" class="absolute bottom-0 left-0 right-0 bg-white dark:bg-surface rounded-t-3xl p-6 border-t border-gray-200 dark:border-white/10 shadow-2xl z-50 transform transition-transform duration-500 ease-spring w-full max-w-md mx-auto" onclick="event.stopPropagation()">
             <div class="flex justify-between items-center mb-5">
                 <div class="w-8"></div>
                 <div class="w-12 h-1 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto"></div>
-                <!-- Added Close Button -->
                 <button onclick="closeFundModal(null, true)" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-surfaceLight flex items-center justify-center text-gray-500 hover:text-danger active-scale">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
@@ -353,10 +466,10 @@
     </div>
 
     <!-- Confirm Dialog -->
-    <div id="confirmDialog" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center fade-in px-4">
+    <div id="confirmDialog" class="no-print fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center fade-in px-4">
         <div class="bg-white dark:bg-surface border border-gray-200 dark:border-white/10 rounded-2xl p-6 w-full max-w-sm shadow-2xl">
-            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">ဖျက်ရန် သေချာပါသလား?</h3>
-            <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">ဤမှတ်တမ်းကို ဖျက်လိုက်ပါက ပြန်လည်ရယူနိုင်မည် မဟုတ်ပါ။</p>
+            <h3 id="confirmTitle" class="text-lg font-bold text-gray-900 dark:text-white mb-2">ဖျက်ရန် သေချာပါသလား?</h3>
+            <p id="confirmDesc" class="text-sm text-gray-500 dark:text-gray-400 mb-6">ဤမှတ်တမ်းကို ဖျက်လိုက်ပါက ပြန်လည်ရယူနိုင်မည် မဟုတ်ပါ။</p>
             <div class="flex gap-3">
                 <button onclick="closeConfirm()" class="flex-1 py-3 rounded-xl bg-gray-100 dark:bg-surfaceLight text-gray-700 dark:text-white text-sm font-bold active-scale">မလုပ်ပါ</button>
                 <button id="confirmActionBtn" class="flex-1 py-3 rounded-xl bg-danger text-white text-sm font-bold active-scale">ဖျက်မည်</button>
@@ -365,21 +478,41 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-gray-800 dark:bg-surfaceLight border border-gray-700 dark:border-white/10 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 z-50 transition-all duration-300 opacity-0 translate-y-[-20px] pointer-events-none">
+    <div id="toast" class="no-print fixed top-5 left-1/2 -translate-x-1/2 bg-gray-800 dark:bg-surfaceLight border border-gray-700 dark:border-white/10 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 z-50 transition-all duration-300 opacity-0 translate-y-[-20px] pointer-events-none whitespace-nowrap">
         <span id="toastMsg" class="text-sm">အောင်မြင်ပါသည်</span>
     </div>
     
     <script>
+        // Safe Storage Loader
+        const loadStorage = (key, fallback) => {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                console.error('Storage parse error:', e);
+                return fallback;
+            }
+        };
+
         // Data State
-        let trips = JSON.parse(localStorage.getItem('oway_pro_trips')) || [];
-        let fundExpenses = JSON.parse(localStorage.getItem('oway_pro_fund_expenses')) || [];
+        let trips = loadStorage('oway_pro_trips', []);
+        let fundExpenses = loadStorage('oway_pro_fund_expenses', []);
         
         let tripToDelete = null;
         let fundToDelete = null;
         let editingId = null;
-        const fmt = (num) => Number(num).toLocaleString('en-US');
+        let calViewDate = new Date();
+        const fmt = (num) => Number(num || 0).toLocaleString('en-US');
 
-        // Utils: Get Local Date (YYYY-MM-DD) carefully preserving User's Timezone
+        // Escape HTML to prevent XSS / broken cards from special chars
+        const escapeHTML = (str) => {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        };
+
+        // Utils: Local Date Helpers (Fixes UTC off-by-one timezone bug)
         const getLocalYYYYMMDD = (date = new Date()) => {
             const y = date.getFullYear();
             const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -387,7 +520,14 @@
             return `${y}-${m}-${d}`;
         };
 
-        // Init Default Date (Fixed bug: using local date instead of UTC string)
+        const parseLocalDate = (yyyyMmDd) => {
+            if (!yyyyMmDd || typeof yyyyMmDd !== 'string') return new Date();
+            const parts = yyyyMmDd.split('-').map(Number);
+            if (parts.length !== 3) return new Date(yyyyMmDd);
+            return new Date(parts[0], parts[1] - 1, parts[2]);
+        };
+
+        // Init Default Date
         document.getElementById('date').value = getLocalYYYYMMDD();
 
         // --- Theme ---
@@ -403,11 +543,12 @@
             localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
             updateThemeIcon();
         };
+
         // --- Navigation (Smooth) ---
         const sidebar = document.getElementById('sidebar');
         const sidebarOverlay = document.getElementById('sidebarOverlay');
         const toggleSidebar = () => {
-            if(sidebar.classList.contains('-translate-x-full')) {
+            if (sidebar.classList.contains('-translate-x-full')) {
                 sidebar.classList.remove('-translate-x-full');
                 sidebarOverlay.classList.remove('hidden');
             } else {
@@ -416,69 +557,89 @@
             }
         };
 
-        const viewTitles = { 'home': 'ပင်မစာမျက်နှာ', 'calendar': 'ပြက္ခဒိန်အမြတ်', 'fund': 'ရန်ပုံငွေ', 'roi': 'အရင်းကျေဇယား', 'gps': 'GPS Tracking', 'about': 'About' };
+        const viewTitles = { 
+            'home': 'ပင်မစာမျက်နှာ', 
+            'calendar': 'ပြက္ခဒိန်အမြတ်', 
+            'fund': 'ရန်ပုံငွေ', 
+            'roi': 'အရင်းကျေဇယား', 
+            'export': 'မှတ်တမ်းထုတ်ယူရန်',
+            'gps': 'GPS Tracking', 
+            'about': 'About' 
+        };
 
-        const navigate = (viewId) => {
+        const navigate = (viewId, skipSidebarClose = false) => {
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-            // Trigger reflow for animation restart
-            void document.getElementById('view-' + viewId).offsetWidth; 
-            document.getElementById('view-' + viewId).classList.add('active');
-            document.getElementById('headerTitle').innerText = viewTitles[viewId];
-            toggleSidebar();
+            const targetView = document.getElementById('view-' + viewId);
+            void targetView.offsetWidth; 
+            targetView.classList.add('active');
+            document.getElementById('headerTitle').innerText = viewTitles[viewId] || 'O-Way PRO';
             
-            if(viewId === 'calendar') renderCalendar();
-            if(viewId === 'roi') renderROI();
-            if(viewId === 'fund') updateFundUI();
+            if (!skipSidebarClose && !sidebar.classList.contains('-translate-x-full')) {
+                toggleSidebar();
+            }
+            
+            if (viewId === 'calendar') renderCalendar();
+            if (viewId === 'roi') renderROI();
+            if (viewId === 'fund') updateFundUI();
+            if (viewId === 'export') initExportView();
         };
 
         // --- Utils & Dates ---
         const getWeekNumber = (d) => {
-            d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-            d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay()||7));
-            return Math.ceil((((d - new Date(Date.UTC(d.getUTCFullYear(),0,1))) / 86400000) + 1)/7);
+            const utcDate = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+            utcDate.setUTCDate(utcDate.getUTCDate() + 4 - (utcDate.getUTCDay() || 7));
+            return Math.ceil((((utcDate - new Date(Date.UTC(utcDate.getUTCFullYear(), 0, 1))) / 86400000) + 1) / 7);
         };
 
         // --- Core UI Update (Home & Global Stats) ---
         const updateUI = () => {
-            const todayStr = getLocalYYYYMMDD();
-            const currentWeekStr = `${new Date().getFullYear()}-W${getWeekNumber(new Date())}`;
+            const today = new Date();
+            const todayStr = getLocalYYYYMMDD(today);
+            const currentWeekStr = `${today.getFullYear()}-W${getWeekNumber(today)}`;
             const currentMonthStr = todayStr.substring(0, 7);
 
             let tProfit = 0, wPro = 0, mPro = 0;
             const historyList = document.getElementById('historyList');
             historyList.innerHTML = '';
+            document.getElementById('tripCountBadge').innerText = trips.length;
             
-            if (trips.length === 0) document.getElementById('emptyState').classList.remove('hidden');
-            else document.getElementById('emptyState').classList.add('hidden');
+            if (trips.length === 0) {
+                document.getElementById('emptyState').classList.remove('hidden');
+            } else {
+                document.getElementById('emptyState').classList.add('hidden');
+            }
 
-            const sortedTrips = [...trips].sort((a, b) => new Date(b.date) - new Date(a.date) || b.id - a.id);
+            const sortedTrips = [...trips].sort((a, b) => parseLocalDate(b.date) - parseLocalDate(a.date) || b.id - a.id);
 
             sortedTrips.forEach(trip => {
-                const inc = Number(trip.income);
-                const expenses = Number(trip.fuel) + Number(trip.maintenance);
+                const inc = Number(trip.income) || 0;
+                const fuel = Number(trip.fuel) || 0;
+                const maint = Number(trip.maintenance) || 0;
+                const expenses = fuel + maint;
                 const net = inc - expenses;
-                const tripDate = new Date(trip.date);
+                const tripDate = parseLocalDate(trip.date);
 
                 if (trip.date === todayStr) tProfit += net;
                 if (`${tripDate.getFullYear()}-W${getWeekNumber(tripDate)}` === currentWeekStr) wPro += net;
-                if (trip.date.startsWith(currentMonthStr)) mPro += net;
+                if (trip.date && trip.date.startsWith(currentMonthStr)) mPro += net;
 
                 const options = { weekday: 'short', month: 'short', day: 'numeric' };
                 const dateDisplay = tripDate.toLocaleDateString('en-US', options); 
-                const customerDisplay = trip.customerName ? `👤 ${trip.customerName} | ` : '';
+                const customerDisplay = trip.customerName ? `👤 ${escapeHTML(trip.customerName)} | ` : '';
+                const durationDisplay = trip.duration ? ` (${escapeHTML(trip.duration)})` : '';
                 const isPositive = net >= 0;
                 
-                let reasonHtml = trip.maintenance > 0 ? ` <span class="text-[10px] text-gray-400">(${trip.maintenanceReason || 'အခြား'})</span>` : '';
+                let reasonHtml = maint > 0 ? ` <span class="text-[10px] text-gray-400">(${escapeHTML(trip.maintenanceReason) || 'အခြား'})</span>` : '';
 
                 const card = document.createElement('div');
                 card.className = "bg-white dark:bg-surfaceLight rounded-2xl p-4 border border-gray-200 dark:border-white/5 relative flex flex-col gap-2 shadow-sm dark:shadow-none";
                 card.innerHTML = `
                     <div class="flex justify-between items-start">
                         <div class="pr-16">
-                            <h4 class="text-gray-900 dark:text-white font-bold truncate text-sm md:text-base">${trip.route}</h4>
-                            <div class="flex items-center gap-1 mt-1 text-[11px] text-gray-500">
+                            <h4 class="text-gray-900 dark:text-white font-bold truncate text-sm md:text-base">${escapeHTML(trip.route)}</h4>
+                            <div class="flex items-center flex-wrap gap-1 mt-1 text-[11px] text-gray-500">
                                 <span class="font-medium text-emerald-600 dark:text-primary">${customerDisplay}</span>
-                                <span>${dateDisplay}</span>
+                                <span>${dateDisplay}${durationDisplay}</span>
                             </div>
                         </div>
                         <div class="text-right">
@@ -489,9 +650,9 @@
                     <div class="flex flex-col gap-1 mt-1 pt-3 border-t border-gray-100 dark:border-white/5">
                         <div class="flex gap-3 text-[11px]">
                             <div class="text-gray-500">ဝင်ငွေ: <span class="text-gray-800 dark:text-white font-medium">${fmt(inc)}</span></div>
-                            <div class="text-gray-500">ဆီ: <span class="text-danger font-medium">${fmt(trip.fuel)}</span></div>
+                            <div class="text-gray-500">ဆီ: <span class="text-danger font-medium">${fmt(fuel)}</span></div>
                         </div>
-                        ${trip.maintenance > 0 ? `<div class="text-[11px] text-gray-500">အခြားစရိတ်: <span class="text-danger font-medium">${fmt(trip.maintenance)}</span>${reasonHtml}</div>` : ''}
+                        ${maint > 0 ? `<div class="text-[11px] text-gray-500">အခြားစရိတ်: <span class="text-danger font-medium">${fmt(maint)}</span>${reasonHtml}</div>` : ''}
                     </div>
                     <div class="absolute top-3 right-3 flex gap-1">
                         <button onclick="editTrip(${trip.id})" class="text-gray-400 hover:text-blue-500 p-1.5 active-scale"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>
@@ -505,22 +666,21 @@
             document.getElementById('weekProfit').innerText = fmt(wPro);
             document.getElementById('monthProfit').innerText = fmt(mPro);
             
-            updateFundUI(); // Update fund whenever UI updates
+            updateFundUI();
         };
 
         // --- Fund System Logic ---
         const updateFundUI = () => {
             let totalLifeProfit = 0;
-            trips.forEach(t => { totalLifeProfit += (Number(t.income) - (Number(t.fuel) + Number(t.maintenance))); });
+            trips.forEach(t => { totalLifeProfit += ((Number(t.income) || 0) - ((Number(t.fuel) || 0) + (Number(t.maintenance) || 0))); });
             
-            // Generate 10% of strictly positive cumulative profit
             const fundGenerated = totalLifeProfit > 0 ? (totalLifeProfit * 0.10) : 0;
             
             let totalFundSpent = 0;
             const fundList = document.getElementById('fundList');
             fundList.innerHTML = '';
 
-            if(fundExpenses.length === 0) {
+            if (fundExpenses.length === 0) {
                 document.getElementById('emptyFundState').classList.remove('hidden');
             } else {
                 document.getElementById('emptyFundState').classList.add('hidden');
@@ -528,7 +688,7 @@
 
             const sortedFunds = [...fundExpenses].sort((a, b) => b.id - a.id);
             sortedFunds.forEach(exp => {
-                totalFundSpent += Number(exp.cost);
+                totalFundSpent += Number(exp.cost) || 0;
                 const options = { month: 'short', day: 'numeric', year: 'numeric' };
                 const dateDisplay = new Date(exp.id).toLocaleDateString('en-US', options); 
                 
@@ -536,7 +696,7 @@
                 fCard.className = "flex justify-between items-center bg-white dark:bg-surfaceLight p-3 rounded-xl border border-gray-100 dark:border-white/5 shadow-sm";
                 fCard.innerHTML = `
                     <div>
-                        <h4 class="text-sm font-bold text-gray-800 dark:text-white">${exp.reason}</h4>
+                        <h4 class="text-sm font-bold text-gray-800 dark:text-white">${escapeHTML(exp.reason)}</h4>
                         <p class="text-[10px] text-gray-500">${dateDisplay}</p>
                     </div>
                     <div class="flex items-center gap-3">
@@ -551,15 +711,15 @@
             document.getElementById('fundTotalProfit').innerText = fmt(totalLifeProfit) + ' Ks';
             document.getElementById('reserveFund').innerText = fmt(Math.floor(currentFund)) + ' Ks';
         };
+
         // --- Modals Logic (Trip) ---
         const modalOverlay = document.getElementById('modalOverlay');
         const bottomSheet = document.getElementById('bottomSheet');
         
-        // Fixed: Ensure a new form is cleanly opened
         const openNewTripModal = () => {
             resetForm();
             openModal();
-        }
+        };
 
         const openModal = () => {
             modalOverlay.classList.remove('hidden');
@@ -568,7 +728,6 @@
         };
         
         const closeModal = (e, forceClose = false) => {
-            // Close if triggered by overlay click OR explicit forceClose (X button)
             if (!forceClose && e && e.target !== modalOverlay) return;
             bottomSheet.classList.remove('slide-up');
             bottomSheet.classList.add('slide-down');
@@ -579,23 +738,23 @@
             editingId = null;
             document.getElementById('formTitle').innerText = 'ခရီးစဉ်အသစ်';
             document.getElementById('submitBtnText').innerText = 'သိမ်းဆည်းမည်';
-            const curDate = document.getElementById('date').value;
             document.getElementById('tripForm').reset();
-            document.getElementById('date').value = curDate || getLocalYYYYMMDD();
-            document.getElementById('fuel').value = 0; document.getElementById('maintenance').value = 0;
+            document.getElementById('date').value = getLocalYYYYMMDD();
+            document.getElementById('fuel').value = 0; 
+            document.getElementById('maintenance').value = 0;
         };
 
         document.getElementById('tripForm').addEventListener('submit', (e) => {
             e.preventDefault();
             const payload = {
                 date: document.getElementById('date').value,
-                duration: document.getElementById('duration').value,
-                customerName: document.getElementById('customerName').value,
-                route: document.getElementById('route').value,
+                duration: document.getElementById('duration').value.trim(),
+                customerName: document.getElementById('customerName').value.trim(),
+                route: document.getElementById('route').value.trim(),
                 income: Number(document.getElementById('income').value) || 0,
                 fuel: Number(document.getElementById('fuel').value) || 0,
                 maintenance: Number(document.getElementById('maintenance').value) || 0,
-                maintenanceReason: document.getElementById('maintenanceReason').value || ''
+                maintenanceReason: document.getElementById('maintenanceReason').value.trim() || ''
             };
             if (editingId) {
                 const index = trips.findIndex(t => t.id === editingId);
@@ -607,7 +766,7 @@
             }
             localStorage.setItem('oway_pro_trips', JSON.stringify(trips));
             updateUI(); 
-            closeModal(null, true); // explicitly close without event
+            closeModal(null, true);
         });
 
         const editTrip = (id) => {
@@ -616,10 +775,14 @@
             editingId = id;
             document.getElementById('formTitle').innerText = 'မှတ်တမ်း ပြင်ဆင်ရန်';
             document.getElementById('submitBtnText').innerText = 'ပြင်ဆင်မည်';
-            document.getElementById('date').value = trip.date; document.getElementById('duration').value = trip.duration;
-            document.getElementById('customerName').value = trip.customerName || ''; document.getElementById('route').value = trip.route;
-            document.getElementById('income').value = trip.income; document.getElementById('fuel').value = trip.fuel || 0;
-            document.getElementById('maintenance').value = trip.maintenance || 0; document.getElementById('maintenanceReason').value = trip.maintenanceReason || '';
+            document.getElementById('date').value = trip.date; 
+            document.getElementById('duration').value = trip.duration;
+            document.getElementById('customerName').value = trip.customerName || ''; 
+            document.getElementById('route').value = trip.route;
+            document.getElementById('income').value = trip.income; 
+            document.getElementById('fuel').value = trip.fuel || 0;
+            document.getElementById('maintenance').value = trip.maintenance || 0; 
+            document.getElementById('maintenanceReason').value = trip.maintenanceReason || '';
             openModal();
         };
 
@@ -644,7 +807,7 @@
             e.preventDefault();
             const exp = {
                 id: Date.now(),
-                reason: document.getElementById('fundReason').value,
+                reason: document.getElementById('fundReason').value.trim(),
                 cost: Number(document.getElementById('fundCost').value) || 0
             };
             fundExpenses.push(exp);
@@ -660,8 +823,8 @@
         
         const requestDelete = (type, id) => {
             deleteType = type;
-            if(type === 'trip') tripToDelete = id;
-            if(type === 'fund') fundToDelete = id;
+            if (type === 'trip') tripToDelete = id;
+            if (type === 'fund') fundToDelete = id;
             confirmDialog.classList.remove('hidden'); confirmDialog.classList.add('flex');
         };
         const closeConfirm = () => {
@@ -682,34 +845,42 @@
         });
 
         // --- Calendar & ROI logic ---
+        const changeCalMonth = (delta) => {
+            calViewDate.setMonth(calViewDate.getMonth() + delta);
+            renderCalendar();
+        };
+
         const renderCalendar = () => {
-            const today = new Date();
             const grid = document.getElementById('calendarGrid');
-            document.getElementById('calMonthDisplay').innerText = today.toLocaleString('en-US', { month: 'long', year: 'numeric' });
-            const firstDay = new Date(today.getFullYear(), today.getMonth(), 1).getDay();
-            const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+            const year = calViewDate.getFullYear();
+            const month = calViewDate.getMonth();
+            document.getElementById('calMonthDisplay').innerText = calViewDate.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
             
             const profitMap = {};
             trips.forEach(t => {
-                if(t.date.startsWith(`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`)) {
-                    profitMap[t.date] = (profitMap[t.date] || 0) + (Number(t.income) - (Number(t.fuel) + Number(t.maintenance)));
+                if (t.date && t.date.startsWith(monthPrefix)) {
+                    profitMap[t.date] = (profitMap[t.date] || 0) + ((Number(t.income) || 0) - ((Number(t.fuel) || 0) + (Number(t.maintenance) || 0)));
                 }
             });
 
             let gridHTML = '';
-            for(let i=0; i<firstDay; i++) gridHTML += `<div class="aspect-square"></div>`;
+            for (let i = 0; i < firstDay; i++) gridHTML += `<div class="aspect-square"></div>`;
             
-            for(let d=1; d<=daysInMonth; d++) {
-                const dateStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+            const todayStr = getLocalYYYYMMDD();
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateStr = `${monthPrefix}-${String(d).padStart(2, '0')}`;
                 const p = profitMap[dateStr];
                 
                 let bg = 'bg-gray-100 dark:bg-surfaceLight text-gray-500'; let val = '-';
-                if(p !== undefined) {
-                    if(p > 0) { bg = 'bg-emerald-100 dark:bg-primary/20 text-emerald-700 dark:text-primary'; val = '+' + (p/1000).toFixed(1) + 'K'; }
-                    else if(p < 0) { bg = 'bg-red-100 dark:bg-red-900/30 text-danger'; val = (p/1000).toFixed(1) + 'K'; }
+                if (p !== undefined) {
+                    if (p > 0) { bg = 'bg-emerald-100 dark:bg-primary/20 text-emerald-700 dark:text-primary'; val = '+' + (p / 1000).toFixed(1) + 'K'; }
+                    else if (p < 0) { bg = 'bg-red-100 dark:bg-red-900/30 text-danger'; val = (p / 1000).toFixed(1) + 'K'; }
                     else { bg = 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'; val = '0'; }
                 }
-                const isToday = (dateStr === getLocalYYYYMMDD()) ? 'ring-2 ring-emerald-500 dark:ring-primary ring-offset-2 dark:ring-offset-dark' : '';
+                const isToday = (dateStr === todayStr) ? 'ring-2 ring-emerald-500 dark:ring-primary ring-offset-2 dark:ring-offset-dark' : '';
                 gridHTML += `<div class="aspect-square rounded-lg flex flex-col items-center justify-center ${bg} ${isToday} transition-all"><span class="text-[11px] font-bold">${d}</span><span class="text-[8px] mt-0.5">${val}</span></div>`;
             }
             grid.innerHTML = gridHTML;
@@ -717,26 +888,306 @@
 
         const renderROI = () => {
             const capStr = localStorage.getItem('oway_pro_investment');
-            if(!capStr) {
-                document.getElementById('roiSetup').classList.remove('hidden'); document.getElementById('roiDisplay').classList.add('hidden');
+            if (!capStr) {
+                document.getElementById('roiSetup').classList.remove('hidden'); 
+                document.getElementById('roiDisplay').classList.add('hidden');
             } else {
-                document.getElementById('roiSetup').classList.add('hidden'); document.getElementById('roiDisplay').classList.remove('hidden');
+                document.getElementById('roiSetup').classList.add('hidden'); 
+                document.getElementById('roiDisplay').classList.remove('hidden');
                 let earned = 0;
-                trips.forEach(t => earned += (Number(t.income) - (Number(t.fuel) + Number(t.maintenance))));
+                trips.forEach(t => earned += ((Number(t.income) || 0) - ((Number(t.fuel) || 0) + (Number(t.maintenance) || 0))));
                 earned = earned > 0 ? earned : 0;
                 let percent = (earned / Number(capStr)) * 100;
-                if(percent > 100) percent = 100;
+                if (percent > 100) percent = 100;
 
-                document.getElementById('roiCapital').innerText = fmt(capStr); document.getElementById('roiEarned').innerText = fmt(earned);
+                document.getElementById('roiCapital').innerText = fmt(capStr); 
+                document.getElementById('roiEarned').innerText = fmt(earned);
                 document.getElementById('roiPercent').innerText = percent.toFixed(1);
                 setTimeout(() => { document.getElementById('roiBar').style.width = percent + '%'; }, 100);
             }
         };
         const saveCapital = () => {
-            const val = document.getElementById('capitalInput').value;
-            if(val > 0) { localStorage.setItem('oway_pro_investment', val); renderROI(); showToast('သိမ်းဆည်းပြီးပါပြီ'); }
+            const val = Number(document.getElementById('capitalInput').value);
+            if (val > 0) { localStorage.setItem('oway_pro_investment', val); renderROI(); showToast('သိမ်းဆည်းပြီးပါပြီ'); }
         };
-        const resetCapital = () => { localStorage.removeItem('oway_pro_investment'); renderROI(); };
+        const resetCapital = () => { 
+            const oldVal = localStorage.getItem('oway_pro_investment') || '';
+            localStorage.removeItem('oway_pro_investment'); 
+            document.getElementById('capitalInput').value = oldVal;
+            renderROI(); 
+        };
+
+        // ==========================================
+        // EXPORT & BACKUP SYSTEM
+        // ==========================================
+        const initExportView = () => {
+            const select = document.getElementById('exportFilterMonth');
+            const currentVal = select.value;
+            const monthsSet = new Set();
+            trips.forEach(t => {
+                if (t.date && t.date.length >= 7) monthsSet.add(t.date.substring(0, 7));
+            });
+            const sortedMonths = Array.from(monthsSet).sort().reverse();
+            
+            select.innerHTML = `<option value="ALL">မှတ်တမ်းအားလုံး (All Time - ${trips.length} ခု)</option>`;
+            sortedMonths.forEach(m => {
+                const count = trips.filter(t => t.date && t.date.startsWith(m)).length;
+                const opt = document.createElement('option');
+                opt.value = m;
+                opt.textContent = `${m} လပိုင်း (${count} ခု)`;
+                select.appendChild(opt);
+            });
+            if (sortedMonths.includes(currentVal)) select.value = currentVal;
+            updateExportStats();
+        };
+
+        const getFilteredTrips = () => {
+            const filter = document.getElementById('exportFilterMonth').value;
+            const sorted = [...trips].sort((a, b) => parseLocalDate(a.date) - parseLocalDate(b.date) || a.id - b.id);
+            if (!filter || filter === 'ALL') return sorted;
+            return sorted.filter(t => t.date && t.date.startsWith(filter));
+        };
+
+        const updateExportStats = () => {
+            const list = getFilteredTrips();
+            document.getElementById('exportRecordCount').innerText = `${list.length} ခု`;
+        };
+
+        // File Download Helper
+        const triggerFileDownload = (content, filename, mimeType) => {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 200);
+        };
+
+        const escapeCSV = (val) => {
+            const s = String(val ?? '');
+            if (s.includes(',') || s.includes('"') || s.includes('\n')) {
+                return `"${s.replace(/"/g, '""')}"`;
+            }
+            return s;
+        };
+
+        // 1. Export Trips to Excel-compatible CSV (with UTF-8 BOM for Burmese script)
+        const exportTripsCSV = () => {
+            const list = getFilteredTrips();
+            if (list.length === 0) {
+                showToast('ထုတ်ယူရန် မှတ်တမ်း မရှိပါ');
+                return;
+            }
+            const filter = document.getElementById('exportFilterMonth').value;
+            const headers = ['စဉ်', 'ရက်စွဲ', 'ငှားရမ်းသူ', 'ခရီးစဉ်', 'ကြာချိန်', 'ဝင်ငွေ (Ks)', 'ဆီဖိုး (Ks)', 'အခြားစရိတ် (Ks)', 'စရိတ်အကြောင်းပြချက်', 'အသားတင်အမြတ် (Ks)'];
+            
+            let totalInc = 0, totalFuel = 0, totalMaint = 0, totalNet = 0;
+            const rows = list.map((t, idx) => {
+                const inc = Number(t.income) || 0;
+                const fuel = Number(t.fuel) || 0;
+                const maint = Number(t.maintenance) || 0;
+                const net = inc - (fuel + maint);
+                totalInc += inc; totalFuel += fuel; totalMaint += maint; totalNet += net;
+                return [
+                    idx + 1,
+                    t.date,
+                    t.customerName || '-',
+                    t.route,
+                    t.duration || '-',
+                    inc,
+                    fuel,
+                    maint,
+                    t.maintenanceReason || '-',
+                    net
+                ].map(escapeCSV).join(',');
+            });
+
+            rows.push(['', '', '', 'စုစုပေါင်း (Total)', '', totalInc, totalFuel, totalMaint, '', totalNet].map(escapeCSV).join(','));
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const suffix = filter === 'ALL' ? getLocalYYYYMMDD() : filter;
+            triggerFileDownload(csvContent, `OWay_Trips_${suffix}.csv`, 'text/csv;charset=utf-8;');
+            showToast('CSV ဖိုင် Download ဆွဲပြီးပါပြီ');
+        };
+
+        // 2. Export Fund Expenses CSV
+        const exportFundsCSV = () => {
+            if (fundExpenses.length === 0) {
+                showToast('ရန်ပုံငွေ သုံးစွဲမှုမှတ်တမ်း မရှိပါ');
+                return;
+            }
+            const headers = ['စဉ်', 'ရက်စွဲ', 'အကြောင်းပြချက် / ပစ္စည်းအမည်', 'ကုန်ကျငွေ (Ks)'];
+            let totalCost = 0;
+            const sortedFunds = [...fundExpenses].sort((a, b) => a.id - b.id);
+            const rows = sortedFunds.map((f, idx) => {
+                const cost = Number(f.cost) || 0;
+                totalCost += cost;
+                const d = getLocalYYYYMMDD(new Date(f.id));
+                return [idx + 1, d, f.reason, cost].map(escapeCSV).join(',');
+            });
+            rows.push(['', '', 'စုစုပေါင်း သုံးစွဲငွေ', totalCost].map(escapeCSV).join(','));
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            triggerFileDownload(csvContent, `OWay_Fund_Expenses_${getLocalYYYYMMDD()}.csv`, 'text/csv;charset=utf-8;');
+            showToast('ရန်ပုံငွေ CSV Download ဆွဲပြီးပါပြီ');
+        };
+
+        // 3. Export Readable Summary Report (.TXT)
+        const exportSummaryTXT = () => {
+            const list = getFilteredTrips();
+            if (list.length === 0) {
+                showToast('ထုတ်ယူရန် မှတ်တမ်း မရှိပါ');
+                return;
+            }
+            const filter = document.getElementById('exportFilterMonth').value;
+            let totalInc = 0, totalFuel = 0, totalMaint = 0, totalNet = 0;
+            list.forEach(t => {
+                const inc = Number(t.income) || 0;
+                const fuel = Number(t.fuel) || 0;
+                const maint = Number(t.maintenance) || 0;
+                totalInc += inc; totalFuel += fuel; totalMaint += maint;
+                totalNet += (inc - (fuel + maint));
+            });
+
+            let txt = `=========================================\n`;
+            txt += `       O-WAY PRO လုပ်ငန်းစာရင်းချုပ်\n`;
+            txt += `=========================================\n`;
+            txt += `ကာလအပိုင်းအခြား : ${filter === 'ALL' ? 'မှတ်တမ်းအားလုံး' : filter + ' လပိုင်း'}\n`;
+            txt += `ထုတ်ယူသည့်ရက်စွဲ   : ${getLocalYYYYMMDD()}\n`;
+            txt += `စုစုပေါင်းခရီးစဉ်   : ${list.length} ကြိမ်\n`;
+            txt += `-----------------------------------------\n`;
+            txt += `စုစုပေါင်း ဝင်ငွေ      : ${fmt(totalInc)} Ks\n`;
+            txt += `စုစုပေါင်း ဆီဖိုး        : ${fmt(totalFuel)} Ks\n`;
+            txt += `အခြားစရိတ်များ      : ${fmt(totalMaint)} Ks\n`;
+            txt += `အသားတင် အမြတ်ငွေ : ${fmt(totalNet)} Ks\n`;
+            txt += `=========================================\n\n`;
+            txt += `[ ခရီးစဉ် အသေးစိတ်မှတ်တမ်း ]\n\n`;
+
+            list.forEach((t, i) => {
+                const inc = Number(t.income) || 0;
+                const fuel = Number(t.fuel) || 0;
+                const maint = Number(t.maintenance) || 0;
+                const net = inc - (fuel + maint);
+                txt += `${i + 1}. [${t.date}] ${t.route}\n`;
+                if (t.customerName) txt += `   ငှားရမ်းသူ: ${t.customerName} | ကြာချိန်: ${t.duration || '-'}\n`;
+                txt += `   ဝင်ငွေ: ${fmt(inc)} | ဆီ: ${fmt(fuel)} | အခြား: ${fmt(maint)}${t.maintenanceReason ? ' (' + t.maintenanceReason + ')' : ''}\n`;
+                txt += `   -> အသားတင်အမြတ်: ${fmt(net)} Ks\n\n`;
+            });
+
+            const suffix = filter === 'ALL' ? getLocalYYYYMMDD() : filter;
+            triggerFileDownload(txt, `OWay_Report_${suffix}.txt`, 'text/plain;charset=utf-8;');
+            showToast('အစီရင်ခံစာ TXT ဖိုင်ထုတ်ပြီးပါပြီ');
+        };
+
+        // 4. Print / Save as PDF
+        const printReport = () => {
+            const list = getFilteredTrips();
+            if (list.length === 0) {
+                showToast('Print ထုတ်ရန် မှတ်တမ်း မရှိပါ');
+                return;
+            }
+            const filter = document.getElementById('exportFilterMonth').value;
+            let totalInc = 0, totalFuel = 0, totalMaint = 0, totalNet = 0;
+            
+            const rowsHTML = list.map((t, idx) => {
+                const inc = Number(t.income) || 0;
+                const fuel = Number(t.fuel) || 0;
+                const maint = Number(t.maintenance) || 0;
+                const net = inc - (fuel + maint);
+                totalInc += inc; totalFuel += fuel; totalMaint += maint; totalNet += net;
+                return `
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 6px;">${idx + 1}</td>
+                        <td style="padding: 6px;">${escapeHTML(t.date)}</td>
+                        <td style="padding: 6px;">${escapeHTML(t.route)} ${t.customerName ? '(' + escapeHTML(t.customerName) + ')' : ''}</td>
+                        <td style="padding: 6px; text-align:right;">${fmt(inc)}</td>
+                        <td style="padding: 6px; text-align:right;">${fmt(fuel)}</td>
+                        <td style="padding: 6px; text-align:right;">${fmt(maint)}</td>
+                        <td style="padding: 6px; text-align:right; font-weight:bold;">${fmt(net)}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const printArea = document.getElementById('printArea');
+            printArea.innerHTML = `
+                <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 4px;">O-Way PRO လုပ်ငန်းစာရင်းချုပ်</h2>
+                <p style="font-size: 12px; color: #555; margin-bottom: 16px;">ကာလ: ${filter === 'ALL' ? 'မှတ်တမ်းအားလုံး' : filter} | ထုတ်ယူသည့်ရက်: ${getLocalYYYYMMDD()}</p>
+                <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
+                    <thead>
+                        <tr style="background: #f3f4f6; border-bottom: 2px solid #333;">
+                            <th style="padding: 6px; text-align:left;">စဉ်</th>
+                            <th style="padding: 6px; text-align:left;">ရက်စွဲ</th>
+                            <th style="padding: 6px; text-align:left;">ခရီးစဉ်</th>
+                            <th style="padding: 6px; text-align:right;">ဝင်ငွေ</th>
+                            <th style="padding: 6px; text-align:right;">ဆီဖိုး</th>
+                            <th style="padding: 6px; text-align:right;">အခြား</th>
+                            <th style="padding: 6px; text-align:right;">အသားတင်</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHTML}</tbody>
+                    <tfoot>
+                        <tr style="background: #f9fafb; border-top: 2px solid #333; font-weight: bold;">
+                            <td colspan="3" style="padding: 8px;">စုစုပေါင်း (Total)</td>
+                            <td style="padding: 8px; text-align:right;">${fmt(totalInc)}</td>
+                            <td style="padding: 8px; text-align:right;">${fmt(totalFuel)}</td>
+                            <td style="padding: 8px; text-align:right;">${fmt(totalMaint)}</td>
+                            <td style="padding: 8px; text-align:right;">${fmt(totalNet)} Ks</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            `;
+            window.print();
+        };
+
+        // 5. Full JSON Backup & Restore
+        const exportFullBackupJSON = () => {
+            const backupData = {
+                app: 'O-Way PRO',
+                version: '2.1.0',
+                exportedAt: new Date().toISOString(),
+                trips: trips,
+                fundExpenses: fundExpenses,
+                investment: localStorage.getItem('oway_pro_investment') || null
+            };
+            const jsonStr = JSON.stringify(backupData, null, 2);
+            triggerFileDownload(jsonStr, `OWay_Full_Backup_${getLocalYYYYMMDD()}.json`, 'application/json');
+            showToast('Backup ဖိုင် သိမ်းဆည်းပြီးပါပြီ');
+        };
+
+        const restoreFromJSON = (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!Array.isArray(data.trips)) {
+                        showToast('ဖိုင်ပုံစံ မှားယွင်းနေပါသည်');
+                        return;
+                    }
+                    trips = data.trips;
+                    fundExpenses = Array.isArray(data.fundExpenses) ? data.fundExpenses : [];
+                    localStorage.setItem('oway_pro_trips', JSON.stringify(trips));
+                    localStorage.setItem('oway_pro_fund_expenses', JSON.stringify(fundExpenses));
+                    if (data.investment) {
+                        localStorage.setItem('oway_pro_investment', data.investment);
+                    }
+                    updateUI();
+                    initExportView();
+                    showToast(`မှတ်တမ်း ${trips.length} ခု ပြန်လည်ထည့်သွင်းပြီးပါပြီ`);
+                } catch (err) {
+                    showToast('Backup ဖိုင် ဖတ်မရပါ');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        };
 
         // Utils
         const showToast = (msg) => {
