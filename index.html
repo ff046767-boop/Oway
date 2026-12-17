@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>O-Way Pro | အိုးဝေ</title>
-    
+
+    <!-- Padauk Myanmar Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
-    
+
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -16,86 +18,439 @@
             theme: {
                 extend: {
                     colors: {
-                        dark: '#000000', surface: '#111111', surfaceLight: '#1A1A1A',
-                        primary: '#CCFF00', danger: '#FF3366', lightPrimary: '#10B981'
+                        dark: '#000000',
+                        surface: '#111111',
+                        surfaceLight: '#1A1A1A',
+                        primary: '#CCFF00',
+                        danger: '#FF3366',
+                        lightPrimary: '#10B981'
                     },
                     fontFamily: { mm: ['Padauk', 'sans-serif'] },
-                    boxShadow: { 
+                    boxShadow: {
                         'neon': '0 0 15px rgba(204, 255, 0, 0.15)',
-                        'neon-strong': '0 0 25px rgba(204, 255, 0, 0.4)' 
+                        'neon-strong': '0 0 25px rgba(204, 255, 0, 0.4)'
                     },
                     transitionTimingFunction: { 'spring': 'cubic-bezier(0.32, 0.72, 0, 1)' }
                 }
             }
-        }
+        };
     </script>
     <script>
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
+        // Safe Theme Initialization before first paint
+        try {
+            if (
+                localStorage.theme === 'dark' ||
+                (!('theme' in localStorage) && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+            ) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        } catch (e) {
             document.documentElement.classList.remove('dark');
         }
     </script>
 
     <style>
-        body { font-family: 'Padauk', sans-serif; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
-        ::-webkit-scrollbar { display: none; }
-        
+        body {
+            font-family: 'Padauk', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
         /* Smooth, Light & Fluid Animations */
-        .fade-in { animation: fadeIn 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards; }
-        .slide-up { animation: slideUp 0.5s cubic-bezier(0.32, 0.72, 0, 1) forwards; }
-        .slide-down { animation: slideDown 0.4s cubic-bezier(0.32, 0.72, 0, 1) forwards; }
-        
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes slideDown { from { transform: translateY(0); } to { transform: translateY(100%); opacity: 0; } }
+        .fade-in {
+            animation: fadeIn 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+        }
+        .slide-up {
+            animation: slideUp 0.45s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+        }
+        .slide-down {
+            animation: slideDown 0.35s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(100%); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideDown {
+            from { transform: translateY(0); opacity: 1; }
+            to { transform: translateY(100%); opacity: 0; }
+        }
 
         /* View Transitions */
-        .view-section { 
-            display: none; 
-            opacity: 0; 
-            transform: translateY(15px) scale(0.98); 
+        .view-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px) scale(0.98);
         }
-        .view-section.active { 
-            display: block; 
-            animation: smoothEnter 0.5s cubic-bezier(0.32, 0.72, 0, 1) forwards; 
+        .view-section.active {
+            display: block;
+            animation: smoothEnter 0.45s cubic-bezier(0.32, 0.72, 0, 1) forwards;
         }
         @keyframes smoothEnter {
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        .glass-header { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-        .input-clean { background: transparent; border: none; border-bottom: 1px solid #D1D5DB; border-radius: 0; padding: 8px 0; color: #111827; transition: border-color 0.3s ease; width: 100%; }
-        .dark .input-clean { border-bottom: 1px solid #333; color: #fff; }
-        .input-clean:focus { outline: none; border-bottom-color: #10B981; box-shadow: none; }
-        .dark .input-clean:focus { border-bottom-color: #CCFF00; }
-        ::-webkit-calendar-picker-indicator { opacity: 0.5; }
-        .dark ::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.7; }
-        
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .input-clean {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #D1D5DB;
+            border-radius: 0;
+            padding: 8px 0;
+            color: #111827;
+            transition: border-color 0.3s ease;
+            width: 100%;
+        }
+        .dark .input-clean {
+            border-bottom: 1px solid #333;
+            color: #fff;
+        }
+        .input-clean:focus {
+            outline: none;
+            border-bottom-color: #10B981;
+            box-shadow: none;
+        }
+        .dark .input-clean:focus {
+            border-bottom-color: #CCFF00;
+        }
+        ::-webkit-calendar-picker-indicator {
+            opacity: 0.5;
+        }
+        .dark ::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            opacity: 0.7;
+        }
+
         /* Touch feedback */
-        .active-scale { transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1); }
-        .active-scale:active { transform: scale(0.94); }
+        .active-scale {
+            transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .active-scale:active {
+            transform: scale(0.94);
+        }
 
         /* Print Layout */
         @media print {
-            body { background: white !important; color: black !important; overflow: visible !important; height: auto !important; }
-            .no-print { display: none !important; }
-            #printArea { display: block !important; }
+            body {
+                background: white !important;
+                color: black !important;
+                overflow: visible !important;
+                height: auto !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #printArea {
+                display: block !important;
+            }
         }
+    
+        /* PWA Fullscreen & Safe Area Support */
+        .safe-top { padding-top: env(safe-area-inset-top, 0px); }
+        .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+        @media (display-mode: standalone), (display-mode: fullscreen) {
+            body { user-select: none; -webkit-user-select: none; }
+            input, textarea { user-select: text; -webkit-user-select: text; }
+        }
+    
+        /* =========================================================
+           NEXT-LEVEL GLASS & MOTION SYSTEM (Crafted Editorial Feel)
+           ========================================================= */
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-bg-elevated: rgba(255, 255, 255, 0.86);
+            --glass-border: rgba(255, 255, 255, 0.65);
+            --glass-border-subtle: rgba(15, 23, 42, 0.07);
+            --glass-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.09), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+            --ambient-1: rgba(16, 185, 129, 0.14);
+            --ambient-2: rgba(56, 189, 248, 0.10);
+            --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        .dark {
+            --glass-bg: rgba(18, 18, 20, 0.68);
+            --glass-bg-elevated: rgba(24, 24, 28, 0.82);
+            --glass-border: rgba(255, 255, 255, 0.10);
+            --glass-border-subtle: rgba(255, 255, 255, 0.06);
+            --glass-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+            --ambient-1: rgba(204, 255, 0, 0.10);
+            --ambient-2: rgba(16, 185, 129, 0.08);
+        }
+
+        body {
+            background: #eef1f4;
+            font-feature-settings: "tnum" on, "lnum" on;
+        }
+        .dark body,
+        html.dark body {
+            background: #060607;
+        }
+
+        /* Ambient Liquid Backdrop inside App Shell */
+        .app-shell {
+            position: relative;
+            background:
+                radial-gradient(110% 55% at 15% -5%, var(--ambient-1) 0%, transparent 60%),
+                radial-gradient(90% 50% at 90% 105%, var(--ambient-2) 0%, transparent 60%),
+                #f6f7f9;
+        }
+        .dark .app-shell {
+            background:
+                radial-gradient(110% 55% at 15% -5%, var(--ambient-1) 0%, transparent 58%),
+                radial-gradient(90% 50% at 90% 105%, var(--ambient-2) 0%, transparent 58%),
+                #070709;
+        }
+
+        /* Soft Floating Glass Aura Orbs (Subtle, Non-distracting Motion) */
+        .ambient-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(55px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.7;
+            will-change: transform;
+        }
+        .ambient-orb-1 {
+            width: 220px;
+            height: 220px;
+            top: -60px;
+            right: -50px;
+            background: var(--ambient-1);
+            animation: driftSlow 18s ease-in-out infinite alternate;
+        }
+        .ambient-orb-2 {
+            width: 200px;
+            height: 200px;
+            bottom: 40px;
+            left: -70px;
+            background: var(--ambient-2);
+            animation: driftSlow 22s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes driftSlow {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(24px, 28px, 0) scale(1.12); }
+        }
+
+        /* Refined Glass Header */
+        .glass-header {
+            background: rgba(246, 247, 249, 0.72) !important;
+            backdrop-filter: saturate(180%) blur(22px) !important;
+            -webkit-backdrop-filter: saturate(180%) blur(22px) !important;
+            border-bottom: 1px solid var(--glass-border-subtle) !important;
+            box-shadow: 0 4px 24px -16px rgba(15, 23, 42, 0.2);
+        }
+        .dark .glass-header {
+            background: rgba(10, 10, 12, 0.68) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+        }
+
+        /* Glass Surfaces for Cards */
+        .glass-card,
+        #view-home .bg-white,
+        #view-calendar .bg-white,
+        #view-fund .bg-white,
+        #view-roi .bg-white,
+        #view-export .bg-white,
+        #view-about .bg-white {
+            background: var(--glass-bg) !important;
+            backdrop-filter: saturate(160%) blur(18px);
+            -webkit-backdrop-filter: saturate(160%) blur(18px);
+            border: 1px solid var(--glass-border) !important;
+            box-shadow: var(--glass-shadow) !important;
+            transition: transform 0.35s var(--ease-liquid), box-shadow 0.35s var(--ease-liquid), background 0.35s var(--ease-liquid);
+        }
+        .dark #view-home .dark\:bg-surface,
+        .dark #view-home .dark\:bg-surfaceLight,
+        .dark #view-calendar .dark\:bg-surface,
+        .dark #view-fund .dark\:bg-surface,
+        .dark #view-fund .dark\:bg-surfaceLight,
+        .dark #view-roi .dark\:bg-surface,
+        .dark #view-export .dark\:bg-surface,
+        .dark #view-about .dark\:bg-surface {
+            background: var(--glass-bg) !important;
+            border: 1px solid var(--glass-border) !important;
+            box-shadow: var(--glass-shadow) !important;
+        }
+
+        /* Subtle Specular Edge & Hover Lift */
+        #historyList > div:hover,
+        #fundList > div:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Glass Bottom Sheets & Sidebar */
+        #sidebar {
+            background: var(--glass-bg-elevated) !important;
+            backdrop-filter: saturate(180%) blur(28px) !important;
+            -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
+            border-right: 1px solid var(--glass-border) !important;
+            box-shadow: 20px 0 60px -20px rgba(0, 0, 0, 0.35) !important;
+        }
+        #bottomSheet,
+        #fundBottomSheet,
+        #transferBottomSheet {
+            background: var(--glass-bg-elevated) !important;
+            backdrop-filter: saturate(180%) blur(28px) !important;
+            -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
+            border-top: 1px solid var(--glass-border) !important;
+            box-shadow: 0 -20px 60px -20px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.14) inset !important;
+        }
+        #confirmDialog > div {
+            background: var(--glass-bg-elevated) !important;
+            backdrop-filter: saturate(180%) blur(26px) !important;
+            -webkit-backdrop-filter: saturate(180%) blur(26px) !important;
+            border: 1px solid var(--glass-border) !important;
+        }
+
+        /* Smooth View Transitions (Liquid Blur-In) */
+        .view-section {
+            display: none;
+            opacity: 0;
+            transform: translate3d(0, 12px, 0) scale(0.985);
+            filter: blur(4px);
+            will-change: opacity, transform, filter;
+        }
+        .view-section.active {
+            display: block;
+            animation: liquidEnter 0.48s var(--ease-liquid) forwards;
+        }
+        @keyframes liquidEnter {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 14px, 0) scale(0.985);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+                filter: blur(0px);
+            }
+        }
+
+        /* Staggered Card Reveal */
+        @keyframes cardGlide {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 10px, 0) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+        #historyList > div,
+        #fundList > div {
+            animation: cardGlide 0.42s var(--ease-liquid) backwards;
+        }
+        #historyList > div:nth-child(1), #fundList > div:nth-child(1) { animation-delay: 0.02s; }
+        #historyList > div:nth-child(2), #fundList > div:nth-child(2) { animation-delay: 0.05s; }
+        #historyList > div:nth-child(3), #fundList > div:nth-child(3) { animation-delay: 0.08s; }
+        #historyList > div:nth-child(4), #fundList > div:nth-child(4) { animation-delay: 0.11s; }
+        #historyList > div:nth-child(5), #fundList > div:nth-child(5) { animation-delay: 0.14s; }
+
+        /* Smooth Hero Profit Typography */
+        #todayProfit, #reserveFund {
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.03em;
+        }
+
+        /* Refined FAB with Glass Ring */
+        #homeFab {
+            box-shadow:
+                0 14px 32px -8px rgba(16, 185, 129, 0.45),
+                0 0 0 4px rgba(255, 255, 255, 0.55) !important;
+            transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-liquid);
+        }
+        .dark #homeFab {
+            box-shadow:
+                0 14px 34px -8px rgba(204, 255, 0, 0.40),
+                0 0 0 1px rgba(255, 255, 255, 0.2) inset,
+                0 0 0 4px rgba(204, 255, 0, 0.10) !important;
+        }
+        #homeFab:hover {
+            transform: translateY(-2px) scale(1.04);
+        }
+        #homeFab:active {
+            transform: scale(0.92);
+        }
+
+        /* Tactile Glass Toast */
+        #toast {
+            background: rgba(17, 24, 39, 0.80) !important;
+            backdrop-filter: saturate(180%) blur(20px) !important;
+            -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Glass Install Bar */
+        #pwaInstallBar {
+            background: var(--glass-bg-elevated) !important;
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border: 1px solid var(--glass-border) !important;
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* Crisp Inputs */
+        .input-clean {
+            transition: border-color 0.25s var(--ease-liquid), background-color 0.25s var(--ease-liquid);
+        }
+
+        /* Reduce motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .ambient-orb { display: none; }
+        }
+
     </style>
+
+    <!-- PWA & Fullscreen Mobile App Meta -->
+    <meta name="application-name" content="O-Way Pro">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="O-Way Pro">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+    <link rel="apple-touch-icon" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAFvElEQVR4nO3cvXLbRhiG0VVGFV0lF+QuV+3OF2RXdusUCSKaA5IAsT/f4junSyaTSKP32QVJK2+Xy+VXgaT+GP0FwEgCIDUBkJoASE0ApCYAUhMAqQmA1ARAagIgNQGQmgBITQCkJgBSex/9BdT09cfP0V9CGp8/XUZ/CVW8zfr7AMYez4xRTBWA0c9jlhimCMDw5xU9hNAB7B3+33/92egr4daXb993/fNRQwgZwNbhG3wcW4OIFkKoALYM3+jj2xJDlBDCBPBo/EY/r0cxRIhgeACGn0PUEIZ+Emz8eTz6eY58l2/YDXDvmzb887t3G4y4CYbcAMaf272f84iboPsNsPZNGn5ea7dBz5ug6w1g/Nxa+/n3vAm6BWD83DMygi4BGD/PjIqgeQDGz1YjImgagPGzV+8Iur4INn626LmTZgH4M/zU1GpPTQLw6MNRvR6FujwCGT+v6LGb6gF49KGl2vtqfgM4/Tmi9X6qBnBbp/HX8eXb992/g3smtzuqeQv4P8MFtwzfYdJGtQCc/rTU6hZwAwSW+bGnlyoBeOenvuvxu03X1dhdkxvAD+wYJ/+6FrvyCERqhwPw+FOX03+fo/urfgN4/Hmd8T9Xe18egUhNAEHcO/3dqG0JIACPPuMcCsCnv8cZ/341PxV2A5CaAAZy+o8ngEGMPwYBDGD8cQggMG8qtCeAzpz+sQigI+OPRwCkJoBOnP4xCaAD449LAI29On7vAPUhAFITQEMefeITQCPGPwcBkJoAGnD6z0MAlRn/XARQUa3xewu0HwGQmgAq8egzJwFUYPzzEsBBxj83AZCaAA5ocfp7B6gvAbzIo885CIDUBPACp/95CGAn4z8XAexg/OcjAFITwEY9Tn9vgfYngA08+pyXAEhNAE84/c9NAA8Y//kJ4A7jz0EAQXgHaAwBrHD65yGAG8afy/voLyCSkeOPEF7GxzA3AKWUnOMvRQD/i3ACj5J1/KUIoJSSe/zZCSC5zKd/KQJIffpnH38pyQMwftIGkHn8fEgbQGZO/w8pA8h8+hv/71J+EhxhBCMijPB9R5PyBoCFAAZw+schgASM/z4BnJzxPyYAUhPAiTn9nxNAZ71eABv/NgI4IePfTgCkJoCTcfrvI4ATMf79BHASxv8aAXSU+U+hRiWAE3D6v04AkzP+YwQwMeM/TgCkJoBOar8AdvrXIYAJGX89ApiM8dclAFITwESc/vUJoIMaL4CNvw0BTMD42xEAqQkgOKd/WwIIzPjbE0Bjr74ANv4+BEBqAgjI6d+PAIIx/r4EEIjx9yeAhvwOcHwCCMLpP4YAAjD+cQQwmPGPJQBSE8BATv/xBNDIs3eAjD8GAQxg/HEcCuDzp8tvf+19b3q43dntDvdwA3Tm9I9FAB0ZfzwCaGDtUdD4Y6oegNcBtFR7X4cDOPICJAunfztH9+cRqDHjj61JAB6D/mX8dbXYVZUAPAZ9EH8/NXbnEagRp/8cqgXgU+GP79n466v56e+19yr/Fkophj+jqo9AbgFaaHX6l9LhNYAIOKL1fqoH4B0hWqq9ry7vArkFeEWP3TQJYK1SEbDH2l5aPF00uwE8ClFTqz11/SDMLcAWPXfSNACPQuzV69Fn0fwGEAFb9R5/KZ0egUTAMyPGX0rH1wAi4J5R4y+l84tgEXBr5PhLKeXtcrn86vZf+8/XHz9X/74/TJbHvYOv99vnQ34f4N436TbIIcr4Sxl0Ayzu3QSluA3O6NEBN+qD06G/Efbom3YbnEvE8Zcy+Aa45jY4p6jDX4QJoJTHESzEEN+W2zvC+EsJFsBiSwiliCGSrY+sUYa/CBnAYmsIC0H0s/c1WrThL0IHsNgbAnFEHf5iigAWQphH9OEvpgrgmhjimWX016YNYI0o+plx7GtOFQDs5f8NSmoCIDUBkJoASE0ApCYAUhMAqQmA1ARAagIgNQGQmgBITQCk9g9tleqY1rQ1sAAAAABJRU5ErkJggg==">
+    <link rel="apple-touch-icon" sizes="512x512" href="data:image/png;base64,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">
+    <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json;charset=utf-8,{"name": "O-Way Pro | အိုးဝေ", "short_name": "O-Way Pro", "description": "Auto-rickshaw (အိုးဝေ) Business Tracker - Daily income, profits, balance, and ROI.", "start_url": ".", "display": "standalone", "display_override": ["fullscreen", "standalone", "minimal-ui"], "orientation": "portrait", "background_color": "#000000", "theme_color": "#000000", "icons": [{"src": "data:image/png;base64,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", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"}, {"src": "data:image/png;base64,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", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}">
 </head>
 <body class="bg-gray-100 dark:bg-dark text-gray-800 dark:text-gray-300 antialiased h-screen w-full flex justify-center overflow-hidden">
 
     <!-- Hidden Printable Report Area -->
     <div id="printArea" class="hidden p-6 bg-white text-black w-full"></div>
 
-    <div class="no-print w-full max-w-md h-full relative flex flex-col bg-gray-50 dark:bg-dark overflow-hidden shadow-2xl transition-colors duration-500">
-        
+    <div class="app-shell no-print w-full max-w-md h-full relative flex flex-col overflow-hidden shadow-2xl transition-colors duration-500">
+        <div class="ambient-orb ambient-orb-1"></div>
+        <div class="ambient-orb ambient-orb-2"></div>
+        <!-- shell inner -->
+
         <!-- Sidebar Menu Overlay -->
         <div id="sidebarOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden fade-in" onclick="toggleSidebar()"></div>
-        
+
         <!-- Sidebar Drawer -->
-        <div id="sidebar" class="fixed top-0 left-0 bottom-0 w-64 bg-white/95 dark:bg-surface/95 backdrop-blur-xl border-r border-gray-200 dark:border-white/5 z-50 transform -translate-x-full transition-transform duration-400 ease-spring shadow-2xl flex flex-col">
+        <div id="sidebar" class="fixed top-0 left-0 bottom-0 w-64 bg-white/95 dark:bg-surface/95 backdrop-blur-xl border-r border-gray-200 dark:border-white/5 z-50 transform -translate-x-full transition-transform duration-300 ease-spring shadow-2xl flex flex-col">
             <div class="p-6 pb-4 border-b border-gray-100 dark:border-white/5">
                 <div class="w-12 h-12 rounded-full bg-emerald-100 dark:bg-primary/10 flex items-center justify-center mb-3">
                     <svg class="w-6 h-6 text-emerald-600 dark:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
@@ -104,60 +459,82 @@
                 <p class="text-xs text-gray-500">Business Tracker</p>
             </div>
             <div class="flex-1 overflow-y-auto py-2">
-                <button onclick="navigate('home')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
+                <button type="button" onclick="navigate('home')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
                     <span>ပင်မစာမျက်နှာ (Home)</span>
                 </button>
-                <button onclick="navigate('calendar')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
+                <button type="button" onclick="navigate('calendar')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                     <span>ပြက္ခဒိန်အမြတ် (Calendar)</span>
                 </button>
-                <button onclick="navigate('fund')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
+                <button type="button" onclick="navigate('fund')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    <span>ရန်ပုံငွေ (Fund)</span>
+                    <span>လက်ကျန်ငွေ (Balance)</span>
                 </button>
-                <button onclick="navigate('roi')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
+                <button type="button" onclick="navigate('roi')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
                     <span>အရင်းကျေဇယား (ROI)</span>
                 </button>
-                <button onclick="navigate('export')" class="w-full flex items-center gap-3 px-6 py-3.5 text-emerald-700 dark:text-primary font-bold hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
+                <button type="button" onclick="navigate('export')" class="w-full flex items-center gap-3 px-6 py-3.5 text-emerald-700 dark:text-primary font-bold hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                     <span>မှတ်တမ်းထုတ်ယူရန် (Export)</span>
                 </button>
-                <button onclick="navigate('gps')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
+                <button type="button" onclick="navigate('gps')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                     <span>GPS Tracking</span>
                 </button>
-                <button onclick="navigate('about')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
+                <button type="button" onclick="navigate('about')" class="w-full flex items-center gap-3 px-6 py-3.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-left">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     <span>About</span>
                 </button>
             </div>
             <div class="p-4 border-t border-gray-100 dark:border-white/5">
-                <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-4 py-2.5 bg-gray-100 dark:bg-surfaceLight rounded-xl text-sm active-scale">
+                <button type="button" onclick="toggleTheme()" class="w-full flex items-center justify-between px-4 py-2.5 bg-gray-100 dark:bg-surfaceLight rounded-xl text-sm active-scale">
                     <span>Dark/Light Mode</span>
                     <svg id="themeIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"></svg>
                 </button>
             </div>
         </div>
-        
+
         <!-- Header -->
-        <header class="glass-header bg-white/80 dark:bg-black/80 border-b border-gray-200 dark:border-white/5 px-4 py-3 flex justify-between items-center sticky top-0 z-10">
+        <header class="glass-header bg-white/80 dark:bg-black/80 border-b border-gray-200 dark:border-white/5 px-4 py-3 flex justify-between items-center sticky top-0 z-20">
             <div class="flex items-center gap-3">
-                <button onclick="toggleSidebar()" class="p-1.5 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 rounded-lg active-scale transition-colors">
+                <button type="button" onclick="toggleSidebar()" class="p-1.5 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 rounded-lg active-scale transition-colors">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 </button>
                 <h1 id="headerTitle" class="text-lg font-bold text-gray-900 dark:text-white transition-all">ပင်မစာမျက်နှာ</h1>
             </div>
-            <button onclick="navigate('export', true)" title="Download / Export Data" class="p-2 text-emerald-600 dark:text-primary hover:bg-emerald-50 dark:hover:bg-primary/10 rounded-xl active-scale transition-colors flex items-center gap-1 text-xs font-bold">
+            <div class="flex items-center gap-1">
+                <button type="button" id="fullscreenBtn" onclick="toggleFullscreenMode()" title="Full Screen" class="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 rounded-xl active-scale transition-colors flex items-center justify-center" aria-label="Full Screen">
+                    <svg id="fsExpandIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+                    <svg id="fsCompressIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"></path></svg>
+                </button>
+<button type="button" onclick="navigate('export', true)" title="Download / Export Data" class="p-2 text-emerald-600 dark:text-primary hover:bg-emerald-50 dark:hover:bg-primary/10 rounded-xl active-scale transition-colors flex items-center gap-1 text-xs font-bold">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                 <span>Export</span>
             </button>
+            </div>
         </header>
 
+        <!-- PWA Install Prompt Banner (Shown when installable or on mobile browser) -->
+        <div id="pwaInstallBar" class="no-print hidden mx-4 mt-2 px-3.5 py-2.5 rounded-2xl bg-emerald-50 dark:bg-primary/10 border border-emerald-200 dark:border-primary/30 flex items-center justify-between gap-2 shadow-sm z-20">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <img src="data:image/png;base64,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" alt="O-Way Pro" class="w-8 h-8 rounded-lg shrink-0">
+                <div class="min-w-0">
+                    <p class="text-xs font-bold text-gray-900 dark:text-white truncate">O-Way Pro App ထည့်သွင်းမည်</p>
+                    <p id="pwaInstallHint" class="text-[10px] text-gray-500 dark:text-gray-400 truncate">Home Screen မှာ App အနေနဲ့ Full Screen သုံးနိုင်သည်</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="pwaInstallBtn" onclick="triggerPWAInstall()" class="px-3 py-1.5 rounded-xl bg-emerald-600 dark:bg-primary text-white dark:text-black text-[11px] font-bold active-scale">Install</button>
+                <button type="button" onclick="dismissInstallBar()" class="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" aria-label="Close">✕</button>
+            </div>
+        </div>
+
+
         <!-- Main Content Area -->
-        <div class="flex-1 overflow-y-auto pb-24 px-5 pt-4 scroll-smooth">
-            
+        <div class="relative z-10 flex-1 overflow-y-auto pb-24 px-5 pt-4 scroll-smooth">
+
             <!-- VIEW: HOME -->
             <main id="view-home" class="view-section active">
                 <div class="mb-6 mt-2">
@@ -167,7 +544,7 @@
                         <span class="text-lg text-emerald-600 dark:text-primary font-bold">Ks</span>
                     </div>
                 </div>
-                
+
                 <!-- Mini Summary Table -->
                 <div class="bg-white dark:bg-surface rounded-2xl p-4 border border-gray-200 dark:border-white/5 mb-6 shadow-sm">
                     <table class="w-full text-left text-xs md:text-sm">
@@ -189,7 +566,7 @@
                         </tbody>
                     </table>
                 </div>
-                
+
                 <div>
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 tracking-wide">မှတ်တမ်းများ (<span id="tripCountBadge">0</span>)</h3>
@@ -200,22 +577,17 @@
                         <p class="text-sm text-gray-500">မှတ်တမ်း မရှိသေးပါ။</p>
                     </div>
                 </div>
-                
-                <!-- FAB -->
-                <button onclick="openNewTripModal()" class="fixed bottom-6 right-6 md:right-[calc(50%-200px)] w-14 h-14 bg-emerald-500 dark:bg-primary text-white dark:text-black rounded-full flex items-center justify-center shadow-lg dark:shadow-neon-strong active-scale z-20">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
-                </button>
             </main>
 
             <!-- VIEW: CALENDAR -->
             <main id="view-calendar" class="view-section">
                 <div class="bg-white dark:bg-surface rounded-2xl p-4 border border-gray-200 dark:border-white/5 shadow-sm text-center">
                     <div class="flex items-center justify-between mb-1 px-2">
-                        <button onclick="changeCalMonth(-1)" class="p-1.5 rounded-lg bg-gray-100 dark:bg-surfaceLight text-gray-600 dark:text-gray-300 active-scale">
+                        <button type="button" onclick="changeCalMonth(-1)" class="p-1.5 rounded-lg bg-gray-100 dark:bg-surfaceLight text-gray-600 dark:text-gray-300 active-scale">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                         </button>
                         <h2 class="text-lg font-bold text-gray-900 dark:text-white" id="calMonthDisplay">Month Year</h2>
-                        <button onclick="changeCalMonth(1)" class="p-1.5 rounded-lg bg-gray-100 dark:bg-surfaceLight text-gray-600 dark:text-gray-300 active-scale">
+                        <button type="button" onclick="changeCalMonth(1)" class="p-1.5 rounded-lg bg-gray-100 dark:bg-surfaceLight text-gray-600 dark:text-gray-300 active-scale">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                         </button>
                     </div>
@@ -230,33 +602,101 @@
                     </div>
                 </div>
             </main>
-            
-            <!-- VIEW: FUND -->
-            <main id="view-fund" class="view-section">
-                <div class="flex justify-between items-end mb-4 px-2">
-                    <div>
-                        <p class="text-xs text-gray-500">စုစုပေါင်း အသားတင်အမြတ်</p>
-                        <p class="text-xl font-bold text-gray-900 dark:text-white" id="fundTotalProfit">0 Ks</p>
+
+            <!-- VIEW: BALANCE (Multi-Account / Wallet / Savings Box Tracker) -->
+            <main id="view-fund" class="view-section space-y-5">
+                <!-- Total Balance Hero Card -->
+                <div class="bg-emerald-50 dark:bg-primary/5 rounded-2xl p-6 border border-emerald-200 dark:border-primary/20 shadow-sm dark:shadow-neon relative overflow-hidden text-center">
+                    <div class="absolute -right-6 -top-6 w-28 h-28 bg-emerald-200 dark:bg-primary/20 rounded-full blur-2xl pointer-events-none"></div>
+                    <p class="text-xs font-bold text-emerald-700 dark:text-primary/80 uppercase tracking-wider mb-1">စုစုပေါင်း လက်ရှိငွေ (Total Balance)</p>
+                    <h2 class="text-4xl font-bold text-emerald-600 dark:text-primary tracking-tight mb-1" id="reserveFund">0 Ks</h2>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400 mb-5">ခရီးစဉ်အမြတ် + ထည့်ငွေများထဲမှ အခြားစရိတ်/သုံးငွေများကို နှုတ်ပြီး တကယ်လက်ရှိကျန်ငွေ</p>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" onclick="openFundModal('income')" class="bg-emerald-600 dark:bg-primary text-white dark:text-black text-xs font-bold py-3 px-4 rounded-xl active-scale flex items-center justify-center gap-1.5 shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                            <span>ငွေထည့်မည် (+)</span>
+                        </button>
+                        <button type="button" onclick="openFundModal('expense')" class="bg-gray-900 dark:bg-white text-white dark:text-black text-xs font-bold py-3 px-4 rounded-xl active-scale flex items-center justify-center gap-1.5 shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 12H4"></path></svg>
+                            <span>သုံးငွေ / ထုတ်သုံး (-)</span>
+                        </button>
                     </div>
-                </div>
-                
-                <div class="bg-emerald-50 dark:bg-primary/5 rounded-2xl p-6 border border-emerald-200 dark:border-primary/20 shadow-sm dark:shadow-neon relative overflow-hidden text-center mb-6">
-                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-emerald-200 dark:bg-primary/20 rounded-full blur-2xl"></div>
-                    <p class="text-sm text-emerald-700 dark:text-primary/80 mb-2">လက်ကျန် ရန်ပုံငွေ (၁၀%)</p>
-                    <h2 class="text-3xl font-bold text-emerald-600 dark:text-primary mb-2" id="reserveFund">0 Ks</h2>
-                    <p class="text-xs text-gray-500 mb-4">အရေးပေါ်ကိစ္စများ၊ အပိုပစ္စည်းဝယ်ယူရန်</p>
-                    
-                    <button onclick="openFundModal()" class="mx-auto bg-emerald-600 dark:bg-primary text-white dark:text-black text-sm font-bold py-2 px-6 rounded-full active-scale flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4m8-8v16"></path></svg>
-                        ရန်ပုံငွေ သုံးမည်
+                    <button type="button" onclick="openTransferModal()" class="w-full mt-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-3 px-4 rounded-xl active-scale flex items-center justify-center gap-2 shadow-sm transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                        <span>အကောင့်ပြောင်း / ငွေလွှဲမည် (Transfer)</span>
                     </button>
                 </div>
 
+                <!-- Total Expense & Income Summary -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white dark:bg-surface rounded-2xl p-4 border border-gray-200 dark:border-white/5 shadow-sm">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <div class="w-6 h-6 rounded-lg bg-red-100 dark:bg-danger/10 flex items-center justify-center text-danger">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                            </div>
+                            <span class="text-[11px] text-gray-500 font-bold">စုစုပေါင်း သုံးငွေ</span>
+                        </div>
+                        <p class="text-base font-bold text-danger" id="fundTotalOut">0 Ks</p>
+                        <p class="text-[10px] text-gray-400 mt-0.5" id="fundCountOut">0 ကြိမ်</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface rounded-2xl p-4 border border-gray-200 dark:border-white/5 shadow-sm">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <div class="w-6 h-6 rounded-lg bg-emerald-100 dark:bg-primary/10 flex items-center justify-center text-emerald-600 dark:text-primary">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                            </div>
+                            <span class="text-[11px] text-gray-500 font-bold">စုစုပေါင်း ရရှိငွေ</span>
+                        </div>
+                        <p class="text-base font-bold text-gray-900 dark:text-white" id="fundTotalIn">0 Ks</p>
+                        <p class="text-[10px] text-gray-400 mt-0.5" id="fundCountIn">ခရီးစဉ်အမြတ် + ထည့်ငွေ</p>
+                    </div>
+                </div>
+
+                <!-- Account / Storage Locations Breakdown -->
+                <div class="bg-white dark:bg-surface rounded-2xl p-4 border border-gray-200 dark:border-white/5 shadow-sm">
+                    <div class="flex justify-between items-center mb-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-gray-900 dark:text-white">ပိုက်ဆံထားရာနေရာများ (Balances)</h3>
+                            <p class="text-[10px] text-emerald-600 dark:text-primary font-bold">အားလုံးပေါင်း = လက်ရှိငွေ</p>
+                        </div>
+                        <button type="button" onclick="setAccountFilter('all')" id="clearAccFilterBtn" class="hidden text-[10px] text-emerald-600 dark:text-primary font-bold underline">အားလုံးပြန်ပြ</button>
+                    </div>
+                    <div id="accountCardsGrid" class="grid grid-cols-2 gap-2.5"></div>
+                </div>
+
+                <!-- Overall Profit Context Bar -->
+                <div class="bg-white dark:bg-surface rounded-2xl px-4 py-3 border border-gray-200 dark:border-white/5 flex justify-between items-center shadow-sm">
+                    <span class="text-xs text-gray-500">ခရီးစဉ် အသားတင်အမြတ် စုစုပေါင်း</span>
+                    <span class="text-sm font-bold text-gray-900 dark:text-white" id="fundTotalProfit">0 Ks</span>
+                </div>
+
+                <!-- Category Spending Breakdown -->
+                <div class="bg-white dark:bg-surface rounded-2xl p-4 border border-gray-200 dark:border-white/5 shadow-sm">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-sm font-bold text-gray-900 dark:text-white">ဘာတွေသုံးလို့ ကုန်လဲ (အမျိုးအစားအလိုက်)</h3>
+                        <span class="text-[10px] text-gray-400" id="fundBreakdownHint">ကုန်ကျမှုအကျဉ်း</span>
+                    </div>
+                    <div id="fundCategoryBreakdown" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Transaction History with Filter Tabs -->
                 <div>
-                    <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 mb-3">ရန်ပုံငွေ သုံးစွဲမှုမှတ်တမ်း</h3>
-                    <div id="fundList" class="space-y-2"></div>
-                    <div id="emptyFundState" class="hidden text-center py-6 opacity-50">
-                        <p class="text-xs text-gray-500">သုံးစွဲထားခြင်း မရှိသေးပါ။</p>
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-sm font-bold text-gray-900 dark:text-white">ငွေဝင်/ထွက် မှတ်တမ်း <span id="activeAccountLabel" class="text-xs text-emerald-600 dark:text-primary font-normal"></span></h3>
+                        <span class="text-xs text-gray-500" id="fundTxCount">0 ခု</span>
+                    </div>
+                    <div class="flex gap-1.5 mb-3 bg-gray-200/70 dark:bg-surfaceLight p-1 rounded-xl">
+                        <button type="button" onclick="setFundFilter('all')" id="fundTab-all" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all bg-white dark:bg-surface text-gray-900 dark:text-white shadow-sm">အားလုံး</button>
+                        <button type="button" onclick="setFundFilter('income')" id="fundTab-income" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all text-gray-500">ငွေဝင် (+)</button>
+                        <button type="button" onclick="setFundFilter('expense')" id="fundTab-expense" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all text-gray-500">ငွေထွက် (-)</button>
+                        <button type="button" onclick="setFundFilter('transfer')" id="fundTab-transfer" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all text-gray-500">လွှဲငွေ (⇄)</button>
+                    </div>
+
+                    <div id="fundList" class="space-y-2.5"></div>
+                    <div id="emptyFundState" class="hidden text-center py-8 bg-white dark:bg-surface rounded-2xl border border-dashed border-gray-200 dark:border-white/10">
+                        <p class="text-xs text-gray-500">Balance မှတ်တမ်း မရှိသေးပါ။</p>
+                        <p class="text-[10px] text-gray-400 mt-1">အပေါ်က "ငွေထည့်မည်" သို့မဟုတ် "ထုတ်သုံးမည်" ကိုနှိပ်ပြီး စတင်မှတ်သားပါ</p>
                     </div>
                 </div>
             </main>
@@ -268,7 +708,7 @@
                     <div id="roiSetup" class="space-y-3 hidden">
                         <label class="block text-xs text-gray-500">ဝယ်ယူခဲ့သည့် တန်ဖိုး (Ks)</label>
                         <input type="number" id="capitalInput" placeholder="ဥပမာ - 5000000" class="input-clean p-2 rounded">
-                        <button onclick="saveCapital()" class="w-full bg-gray-800 dark:bg-white text-white dark:text-black font-bold py-2 rounded-lg text-sm active-scale">သိမ်းမည်</button>
+                        <button type="button" onclick="saveCapital()" class="w-full bg-gray-800 dark:bg-white text-white dark:text-black font-bold py-2 rounded-lg text-sm active-scale">သိမ်းမည်</button>
                     </div>
                     <div id="roiDisplay" class="hidden">
                         <div class="flex justify-between text-xs text-gray-500 mb-2">
@@ -279,7 +719,7 @@
                             <div id="roiBar" class="h-full bg-emerald-500 dark:bg-primary transition-all duration-1000 w-0"></div>
                         </div>
                         <p class="text-center text-sm font-bold mt-3 text-gray-700 dark:text-gray-300"><span id="roiPercent">0</span>% အရင်းကျေပါပြီ</p>
-                        <button onclick="resetCapital()" class="mt-6 text-[10px] text-gray-400 underline w-full text-center">အရင်းငွေ ပြင်ဆင်ရန်</button>
+                        <button type="button" onclick="resetCapital()" class="mt-6 text-[10px] text-gray-400 underline w-full text-center">အရင်းငွေ ပြင်ဆင်ရန်</button>
                     </div>
                 </div>
             </main>
@@ -309,13 +749,13 @@
                         </div>
                     </div>
                     <div class="grid grid-cols-1 gap-2 pt-2">
-                        <button onclick="exportTripsCSV()" class="w-full bg-emerald-600 dark:bg-primary text-white dark:text-black font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 active-scale">
+                        <button type="button" onclick="exportTripsCSV()" class="w-full bg-emerald-600 dark:bg-primary text-white dark:text-black font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 active-scale">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                             <span>ခရီးစဉ်မှတ်တမ်းများ Download (.CSV)</span>
                         </button>
-                        <button onclick="exportFundsCSV()" class="w-full bg-gray-100 dark:bg-surfaceLight text-gray-800 dark:text-gray-200 font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 border border-gray-200 dark:border-white/10 active-scale">
+                        <button type="button" onclick="exportFundsCSV()" class="w-full bg-gray-100 dark:bg-surfaceLight text-gray-800 dark:text-gray-200 font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 border border-gray-200 dark:border-white/10 active-scale">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                            <span>ရန်ပုံငွေ သုံးစွဲမှုစာရင်း Download (.CSV)</span>
+                            <span>ရန်ပုံငွေ ဝင်/ထွက်စာရင်း Download (.CSV)</span>
                         </button>
                     </div>
                 </div>
@@ -332,11 +772,11 @@
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-2">
-                        <button onclick="exportSummaryTXT()" class="bg-blue-600 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 active-scale">
+                        <button type="button" onclick="exportSummaryTXT()" class="bg-blue-600 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 active-scale">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                             <span>Text ဖိုင် (.TXT)</span>
                         </button>
-                        <button onclick="printReport()" class="bg-gray-800 dark:bg-white text-white dark:text-black font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 active-scale">
+                        <button type="button" onclick="printReport()" class="bg-gray-800 dark:bg-white text-white dark:text-black font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 active-scale">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                             <span>Print / PDF</span>
                         </button>
@@ -355,7 +795,7 @@
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-2">
-                        <button onclick="exportFullBackupJSON()" class="bg-amber-500 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 active-scale">
+                        <button type="button" onclick="exportFullBackupJSON()" class="bg-amber-500 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 active-scale">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                             <span>Backup (.JSON)</span>
                         </button>
@@ -383,8 +823,8 @@
                     <svg class="w-10 h-10 text-emerald-600 dark:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                 </div>
                 <h2 class="text-2xl font-bold text-gray-900 dark:text-white">O-Way PRO</h2>
-                <p class="text-sm text-gray-500 mb-6">Version 2.1.0</p>
-                
+                <p class="text-sm text-gray-500 mb-6">Version 2.2.0</p>
+
                 <div class="inline-block bg-white dark:bg-surface border border-gray-200 dark:border-white/5 rounded-xl p-4 shadow-sm">
                     <p class="text-xs text-gray-500 mb-1">Developed & Designed by</p>
                     <p class="text-lg font-bold text-emerald-600 dark:text-primary">Swan Thit Naung</p>
@@ -396,6 +836,11 @@
             </main>
 
         </div>
+
+        <!-- Home Page Floating Action Button (Pinned outside transformed view-section) -->
+        <button id="homeFab" type="button" onclick="openNewTripModal()" aria-label="ခရီးစဉ်အသစ်ထည့်မည်" class="absolute bottom-6 right-5 w-14 h-14 bg-emerald-500 dark:bg-primary text-white dark:text-black rounded-full flex items-center justify-center shadow-lg dark:shadow-neon-strong active-scale z-20">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+        </button>
     </div>
 
     <!-- Modals -->
@@ -405,13 +850,13 @@
             <div class="flex justify-between items-center mb-5">
                 <div class="w-8"></div>
                 <div class="w-12 h-1 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto"></div>
-                <button onclick="closeModal(null, true)" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-surfaceLight flex items-center justify-center text-gray-500 hover:text-danger active-scale">
+                <button type="button" onclick="closeModal(null, true)" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-surfaceLight flex items-center justify-center text-gray-500 hover:text-danger active-scale">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
-            
+
             <h2 id="formTitle" class="text-xl font-bold text-gray-900 dark:text-white mb-5">ခရီးစဉ်အသစ်</h2>
-            
+
             <form id="tripForm" class="space-y-4 pb-10">
                 <div class="grid grid-cols-2 gap-4">
                     <div><label class="block text-xs text-gray-500">ရက်စွဲ</label><input type="date" id="date" required class="input-clean text-sm"></div>
@@ -420,7 +865,7 @@
                 <div><label class="block text-xs text-gray-500">ငှားရမ်းသူ အမည်</label><input type="text" id="customerName" placeholder="ဥပမာ - ကိုအောင်" class="input-clean text-sm"></div>
                 <div><label class="block text-xs text-gray-500">ခရီးစဉ် (Route)</label><input type="text" id="route" placeholder="မြို့မဈေး မှ ဘူတာကြီး" required class="input-clean text-sm"></div>
                 <div><label class="block text-xs text-emerald-600 dark:text-primary">ဝင်ငွေ (ကျပ်)</label><input type="number" id="income" min="0" required class="input-clean text-lg font-bold text-emerald-600 dark:text-primary"></div>
-                
+
                 <div class="p-3 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-100 dark:border-white/10 space-y-3">
                     <p class="text-xs font-bold text-danger">အသုံးစရိတ်များ</p>
                     <div><label class="block text-[11px] text-gray-500">ဆီဖိုး</label><input type="number" id="fuel" min="0" value="0" class="input-clean text-sm text-danger"></div>
@@ -436,54 +881,140 @@
         </div>
     </div>
 
-    <!-- Fund Expense Modal -->
+    <!-- Fund Entry Modal (Income & Expense + Category + Account + Date + Note) -->
     <div id="fundModalOverlay" class="no-print fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden fade-in" onclick="closeFundModal(event)">
-        <div id="fundBottomSheet" class="absolute bottom-0 left-0 right-0 bg-white dark:bg-surface rounded-t-3xl p-6 border-t border-gray-200 dark:border-white/10 shadow-2xl z-50 transform transition-transform duration-500 ease-spring w-full max-w-md mx-auto" onclick="event.stopPropagation()">
-            <div class="flex justify-between items-center mb-5">
+        <div id="fundBottomSheet" class="absolute bottom-0 left-0 right-0 bg-white dark:bg-surface rounded-t-3xl p-6 border-t border-gray-200 dark:border-white/10 shadow-2xl z-50 transform transition-transform duration-500 ease-spring w-full max-w-md mx-auto max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
                 <div class="w-8"></div>
                 <div class="w-12 h-1 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto"></div>
-                <button onclick="closeFundModal(null, true)" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-surfaceLight flex items-center justify-center text-gray-500 hover:text-danger active-scale">
+                <button type="button" onclick="closeFundModal(null, true)" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-surfaceLight flex items-center justify-center text-gray-500 hover:text-danger active-scale">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
-            
-            <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-5">ရန်ပုံငွေ သုံးစွဲမည်</h2>
-            
+
+            <h2 id="fundModalTitle" class="text-xl font-bold text-gray-900 dark:text-white mb-4">ရန်ပုံငွေ မှတ်တမ်း</h2>
+
+            <!-- Type Switcher -->
+            <div class="grid grid-cols-2 gap-2 p-1 bg-gray-100 dark:bg-surfaceLight rounded-xl mb-5">
+                <button type="button" onclick="setFundModalType('income')" id="fundTypeBtnIncome" class="py-2 rounded-lg text-xs font-bold transition-all">ငွေထည့်မည် (+)</button>
+                <button type="button" onclick="setFundModalType('expense')" id="fundTypeBtnExpense" class="py-2 rounded-lg text-xs font-bold transition-all">ထုတ်သုံးမည် (-)</button>
+            </div>
+
             <form id="fundForm" class="space-y-4 pb-6">
+                <input type="hidden" id="fundType" value="expense">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-gray-500">ရက်စွဲ</label>
+                        <input type="date" id="fundDate" required class="input-clean text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">အမျိုးအစား</label>
+                        <select id="fundCategory" class="input-clean text-sm bg-transparent dark:bg-surface"></select>
+                    </div>
+                </div>
                 <div>
-                    <label class="block text-xs text-gray-500">အကြောင်းပြချက် / ပစ္စည်းအမည်</label>
+                    <label class="block text-xs text-gray-500">ထားသည့်နေရာ / အကောင့် (Where)</label>
+                    <select id="fundAccount" class="input-clean text-sm bg-transparent dark:bg-surface">
+                        <option value="KPay">💙 KPay (E-Wallet)</option>
+                        <option value="Wave Pay">💛 Wave Pay (E-Wallet)</option>
+                        <option value="စုဘူး">🐷 စုဘူး (Savings Box)</option>
+                        <option value="Wallet">👛 Wallet (ပိုက်ဆံအိတ်)</option>
+                        <option value="အခြား">🏦 အခြား (Bank / Other)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500" id="fundReasonLabel">အကြောင်းပြချက် / ပစ္စည်းအမည်</label>
                     <input type="text" id="fundReason" placeholder="ဥပမာ - တာယာအသစ်လဲခြင်း" required class="input-clean text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs text-gray-500">ကျသင့်ငွေ (ကုန်ကျစရိတ်)</label>
-                    <input type="number" id="fundCost" min="1" placeholder="0" required class="input-clean text-lg font-bold text-danger">
+                    <label class="block text-xs text-gray-500">ငွေပမာဏ (ကျပ်)</label>
+                    <input type="number" id="fundCost" min="1" placeholder="0" required class="input-clean text-xl font-bold">
                 </div>
-                <button type="submit" class="w-full bg-gray-900 dark:bg-white text-white dark:text-black font-bold py-3.5 rounded-xl mt-4 active-scale">
-                    ထုတ်သုံးမည်
+                <div>
+                    <label class="block text-xs text-gray-500">မှတ်ချက် (မထည့်လည်းရသည်)</label>
+                    <input type="text" id="fundNote" placeholder="ဥပမာ - ဆိုင်နာမည် / အသေးစိတ်" class="input-clean text-sm">
+                </div>
+                <button type="submit" id="fundSubmitBtn" class="w-full bg-gray-900 dark:bg-white text-white dark:text-black font-bold py-3.5 rounded-xl mt-2 active-scale">
+                    သိမ်းဆည်းမည်
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Account-to-Account Transfer Modal -->
+    <div id="transferModalOverlay" class="no-print fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden fade-in" onclick="closeTransferModal(event)">
+        <div id="transferBottomSheet" class="absolute bottom-0 left-0 right-0 bg-white dark:bg-surface rounded-t-3xl p-6 border-t border-gray-200 dark:border-white/10 shadow-2xl z-50 transform transition-transform duration-500 ease-spring w-full max-w-md mx-auto max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <div class="w-8"></div>
+                <div class="w-12 h-1 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto"></div>
+                <button type="button" onclick="closeTransferModal(null, true)" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-surfaceLight flex items-center justify-center text-gray-500 hover:text-danger active-scale">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <h2 id="transferModalTitle" class="text-xl font-bold text-gray-900 dark:text-white mb-4">အကောင့်ပြောင်း / ငွေလွှဲမည်</h2>
+
+            <form id="transferForm" class="space-y-4 pb-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-gray-500">ဘယ်ကနေ (From Account)</label>
+                        <select id="transferFrom" required class="input-clean text-sm bg-transparent dark:bg-surface">
+                            <option value="KPay">💙 KPay (E-Wallet)</option>
+                            <option value="Wave Pay">💛 Wave Pay (E-Wallet)</option>
+                            <option value="စုဘူး">🐷 စုဘူး (Savings Box)</option>
+                            <option value="Wallet">👛 Wallet (ပိုက်ဆံအိတ်)</option>
+                            <option value="အခြား">🏦 အခြား (Bank / Other)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">ဘယ်ကို (To Account)</label>
+                        <select id="transferTo" required class="input-clean text-sm bg-transparent dark:bg-surface">
+                            <option value="KPay">💙 KPay (E-Wallet)</option>
+                            <option value="Wave Pay">💛 Wave Pay (E-Wallet)</option>
+                            <option value="စုဘူး">🐷 စုဘူး (Savings Box)</option>
+                            <option value="Wallet">👛 Wallet (ပိုက်ဆံအိတ်)</option>
+                            <option value="အခြား">🏦 အခြား (Bank / Other)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500">ရက်စွဲ</label>
+                    <input type="date" id="transferDate" required class="input-clean text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs text-blue-600 dark:text-blue-400 font-bold">ငွေပမာဏ (ကျပ်)</label>
+                    <input type="number" id="transferAmount" min="1" placeholder="0" required class="input-clean text-xl font-bold text-blue-600 dark:text-blue-400">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500">မှတ်ချက် (မထည့်လည်းရသည်)</label>
+                    <input type="text" id="transferNote" placeholder="ဥပမာ - လကုန်စုဘူးထဲ လွှဲငွေ" class="input-clean text-sm">
+                </div>
+                <button type="submit" id="transferSubmitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl mt-2 active-scale">
+                    ငွေလွှဲမှု သိမ်းဆည်းမည်
                 </button>
             </form>
         </div>
     </div>
 
     <!-- Confirm Dialog -->
-    <div id="confirmDialog" class="no-print fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center fade-in px-4">
+    <div id="confirmDialog" class="no-print fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] hidden items-center justify-center fade-in px-4">
         <div class="bg-white dark:bg-surface border border-gray-200 dark:border-white/10 rounded-2xl p-6 w-full max-w-sm shadow-2xl">
             <h3 id="confirmTitle" class="text-lg font-bold text-gray-900 dark:text-white mb-2">ဖျက်ရန် သေချာပါသလား?</h3>
             <p id="confirmDesc" class="text-sm text-gray-500 dark:text-gray-400 mb-6">ဤမှတ်တမ်းကို ဖျက်လိုက်ပါက ပြန်လည်ရယူနိုင်မည် မဟုတ်ပါ။</p>
             <div class="flex gap-3">
-                <button onclick="closeConfirm()" class="flex-1 py-3 rounded-xl bg-gray-100 dark:bg-surfaceLight text-gray-700 dark:text-white text-sm font-bold active-scale">မလုပ်ပါ</button>
-                <button id="confirmActionBtn" class="flex-1 py-3 rounded-xl bg-danger text-white text-sm font-bold active-scale">ဖျက်မည်</button>
+                <button type="button" onclick="closeConfirm()" class="flex-1 py-3 rounded-xl bg-gray-100 dark:bg-surfaceLight text-gray-700 dark:text-white text-sm font-bold active-scale">မလုပ်ပါ</button>
+                <button type="button" id="confirmActionBtn" class="flex-1 py-3 rounded-xl bg-danger text-white text-sm font-bold active-scale">ဖျက်မည်</button>
             </div>
         </div>
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="no-print fixed top-5 left-1/2 -translate-x-1/2 bg-gray-800 dark:bg-surfaceLight border border-gray-700 dark:border-white/10 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 z-50 transition-all duration-300 opacity-0 translate-y-[-20px] pointer-events-none whitespace-nowrap">
+    <div id="toast" class="no-print fixed top-5 left-1/2 -translate-x-1/2 bg-gray-800 dark:bg-surfaceLight border border-gray-700 dark:border-white/10 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 z-[70] transition-all duration-300 opacity-0 translate-y-[-20px] pointer-events-none whitespace-nowrap">
         <span id="toastMsg" class="text-sm">အောင်မြင်ပါသည်</span>
     </div>
-    
+
     <script>
-        // Safe Storage Loader
+        // Safe localStorage helpers
         const loadStorage = (key, fallback) => {
             try {
                 const raw = localStorage.getItem(key);
@@ -494,57 +1025,176 @@
             }
         };
 
-        // Data State
-        let trips = loadStorage('oway_pro_trips', []);
-        let fundExpenses = loadStorage('oway_pro_fund_expenses', []);
-        
-        let tripToDelete = null;
-        let fundToDelete = null;
-        let editingId = null;
-        let calViewDate = new Date();
-        const fmt = (num) => Number(num || 0).toLocaleString('en-US');
+        const saveStorage = (key, value) => {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+                return true;
+            } catch (e) {
+                console.error('Storage save error:', e);
+                showToast('Data သိမ်းဆည်း၍ မရပါ (Storage ပြည့်နေနိုင်သည်)');
+                return false;
+            }
+        };
 
-        // Escape HTML to prevent XSS / broken cards from special chars
+        // Escape HTML to prevent XSS
         const escapeHTML = (str) => {
-            if (!str) return '';
+            if (str === null || str === undefined) return '';
             return String(str).replace(/[&<>"']/g, m => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
             }[m]));
         };
 
-        // Utils: Local Date Helpers (Fixes UTC off-by-one timezone bug)
+        // Local Date Helpers
         const getLocalYYYYMMDD = (date = new Date()) => {
-            const y = date.getFullYear();
-            const m = String(date.getMonth() + 1).padStart(2, '0');
-            const d = String(date.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
+            const d = (date instanceof Date && !isNaN(date)) ? date : new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
         };
 
         const parseLocalDate = (yyyyMmDd) => {
             if (!yyyyMmDd || typeof yyyyMmDd !== 'string') return new Date();
             const parts = yyyyMmDd.split('-').map(Number);
-            if (parts.length !== 3) return new Date(yyyyMmDd);
+            if (parts.length !== 3 || parts.some(isNaN)) return new Date(yyyyMmDd);
             return new Date(parts[0], parts[1] - 1, parts[2]);
         };
 
-        // Init Default Date
+        const fmt = (num) => {
+            const n = Number(num);
+            return Number.isFinite(n) ? n.toLocaleString('en-US') : '0';
+        };
+
+        // Constants
+        const BALANCE_ACCOUNTS = [
+            { id: 'KPay', label: 'KPay', sub: 'E-Wallet', icon: '💙', badge: 'bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400' },
+            { id: 'Wave Pay', label: 'Wave Pay', sub: 'E-Wallet', icon: '💛', badge: 'bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400' },
+            { id: 'စုဘူး', label: 'စုဘူး', sub: 'Savings Box', icon: '🐷', badge: 'bg-pink-50 dark:bg-pink-500/15 text-pink-600 dark:text-pink-400' },
+            { id: 'Wallet', label: 'Wallet', sub: 'ပိုက်ဆံအိတ် (ခရီးစဉ်အမြတ်ဝင်)', icon: '👛', badge: 'bg-emerald-50 dark:bg-primary/15 text-emerald-600 dark:text-primary' },
+            { id: 'အခြား', label: 'အခြား', sub: 'Bank / Other', icon: '🏦', badge: 'bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300' }
+        ];
+
+        const FUND_CATEGORIES = {
+            income: ['စုဆောင်းငွေ ထည့်သွင်း', 'အမြတ်မှ ခွဲထည့်ငွေ', 'ကနဦး လက်ကျန်ငွေ', 'အခြားဝင်ငွေ'],
+            expense: ['ပြင်ဆင်မှု/အပိုပစ္စည်း', 'တာယာ/ဘီး/ဘရိတ်', 'ဆီ/ချောဆီ', 'အရေးပေါ်အသုံး', 'နေ့စဉ်အသုံး', 'အခြားအသုံး']
+        };
+
+        // Normalize Legacy or New Fund Entries
+        const normalizeFundEntry = (raw) => {
+            const f = (raw && typeof raw === 'object') ? raw : {};
+            const type = f.type === 'transfer' ? 'transfer' : ((f.type === 'income' || f.type === 'in') ? 'income' : 'expense');
+            const rawId = Number(f.id);
+            const id = Number.isFinite(rawId) && rawId > 0 ? rawId : Date.now() + Math.floor(Math.random() * 1000);
+
+            let date = '';
+            if (typeof f.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(f.date.trim())) {
+                date = f.date.trim();
+            } else {
+                const parsedFromId = new Date(id);
+                date = !isNaN(parsedFromId) ? getLocalYYYYMMDD(parsedFromId) : getLocalYYYYMMDD();
+            }
+
+            const validAccountIds = BALANCE_ACCOUNTS.map(a => a.id);
+            const costNum = Number(f.cost !== undefined ? f.cost : f.amount);
+            const cost = Number.isFinite(costNum) && costNum >= 0 ? costNum : 0;
+
+            if (type === 'transfer') {
+                const fromAccount = (typeof f.fromAccount === 'string' && validAccountIds.includes(f.fromAccount))
+                    ? f.fromAccount
+                    : ((typeof f.account === 'string' && validAccountIds.includes(f.account)) ? f.account : 'Wallet');
+                let toAccount = (typeof f.toAccount === 'string' && validAccountIds.includes(f.toAccount)) ? f.toAccount : 'စုဘူး';
+                if (toAccount === fromAccount) {
+                    toAccount = validAccountIds.find(a => a !== fromAccount) || 'စုဘူး';
+                }
+                return {
+                    id,
+                    type: 'transfer',
+                    date,
+                    fromAccount,
+                    toAccount,
+                    account: fromAccount,
+                    category: 'အကောင့်ပြောင်း/ငွေလွှဲ',
+                    reason: (typeof f.reason === 'string' && f.reason.trim()) ? f.reason.trim() : `${fromAccount} → ${toAccount}`,
+                    cost,
+                    note: typeof f.note === 'string' ? f.note.trim() : ''
+                };
+            }
+
+            const account = (typeof f.account === 'string' && validAccountIds.includes(f.account)) ? f.account : 'Wallet';
+            const defaultCat = type === 'income' ? FUND_CATEGORIES.income[0] : FUND_CATEGORIES.expense[5];
+            const category = (typeof f.category === 'string' && f.category.trim()) ? f.category.trim() : defaultCat;
+
+            return {
+                id,
+                type,
+                date,
+                category,
+                account,
+                reason: (typeof f.reason === 'string' && f.reason.trim()) ? f.reason.trim() : category,
+                cost,
+                note: typeof f.note === 'string' ? f.note.trim() : ''
+            };
+        };
+
+        // Data State
+        let trips = loadStorage('oway_pro_trips', []);
+        if (!Array.isArray(trips)) trips = [];
+
+        let rawFunds = loadStorage('oway_pro_fund_expenses', []);
+        let fundExpenses = Array.isArray(rawFunds) ? rawFunds.map(normalizeFundEntry) : [];
+
+        let tripToDelete = null;
+        let fundToDelete = null;
+        let editingId = null;
+        let editingFundId = null;
+        let editingTransferId = null;
+        let fundFilter = 'all';
+        let accountFilter = 'all';
+        let calViewDate = new Date();
+        let deleteType = '';
+        let toastTimer = null;
+        const modalCloseTimers = {
+            trip: null,
+            fund: null,
+            transfer: null
+        };
+
+        // Init Default Dates
         document.getElementById('date').value = getLocalYYYYMMDD();
+        document.getElementById('fundDate').value = getLocalYYYYMMDD();
+        document.getElementById('transferDate').value = getLocalYYYYMMDD();
+
+        // --- Toast ---
+        const showToast = (msg) => {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translate(-50%, 0)';
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, -20px)';
+            }, 2500);
+        };
 
         // --- Theme ---
         const themeIcon = document.getElementById('themeIcon');
         const updateThemeIcon = () => {
-            themeIcon.innerHTML = document.documentElement.classList.contains('dark') 
-                ? `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>` 
+            themeIcon.innerHTML = document.documentElement.classList.contains('dark')
+                ? `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>`
                 : `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>`;
         };
         updateThemeIcon();
+
         const toggleTheme = () => {
             document.documentElement.classList.toggle('dark');
-            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+            try {
+                localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+            } catch (e) {}
             updateThemeIcon();
         };
 
-        // --- Navigation (Smooth) ---
+        // --- Navigation ---
         const sidebar = document.getElementById('sidebar');
         const sidebarOverlay = document.getElementById('sidebarOverlay');
         const toggleSidebar = () => {
@@ -557,27 +1207,33 @@
             }
         };
 
-        const viewTitles = { 
-            'home': 'ပင်မစာမျက်နှာ', 
-            'calendar': 'ပြက္ခဒိန်အမြတ်', 
-            'fund': 'ရန်ပုံငွေ', 
-            'roi': 'အရင်းကျေဇယား', 
+        const viewTitles = {
+            'home': 'ပင်မစာမျက်နှာ',
+            'calendar': 'ပြက္ခဒိန်အမြတ်',
+            'fund': 'လက်ကျန်ငွေ (Balance)',
+            'roi': 'အရင်းကျေဇယား',
             'export': 'မှတ်တမ်းထုတ်ယူရန်',
-            'gps': 'GPS Tracking', 
-            'about': 'About' 
+            'gps': 'GPS Tracking',
+            'about': 'About'
         };
 
         const navigate = (viewId, skipSidebarClose = false) => {
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
             const targetView = document.getElementById('view-' + viewId);
-            void targetView.offsetWidth; 
+            if (!targetView) return;
+            void targetView.offsetWidth;
             targetView.classList.add('active');
             document.getElementById('headerTitle').innerText = viewTitles[viewId] || 'O-Way PRO';
-            
+
+            const homeFab = document.getElementById('homeFab');
+            if (homeFab) {
+                homeFab.classList.toggle('hidden', viewId !== 'home');
+            }
+
             if (!skipSidebarClose && !sidebar.classList.contains('-translate-x-full')) {
                 toggleSidebar();
             }
-            
+
             if (viewId === 'calendar') renderCalendar();
             if (viewId === 'roi') renderROI();
             if (viewId === 'fund') updateFundUI();
@@ -602,7 +1258,7 @@
             const historyList = document.getElementById('historyList');
             historyList.innerHTML = '';
             document.getElementById('tripCountBadge').innerText = trips.length;
-            
+
             if (trips.length === 0) {
                 document.getElementById('emptyState').classList.remove('hidden');
             } else {
@@ -624,12 +1280,11 @@
                 if (trip.date && trip.date.startsWith(currentMonthStr)) mPro += net;
 
                 const options = { weekday: 'short', month: 'short', day: 'numeric' };
-                const dateDisplay = tripDate.toLocaleDateString('en-US', options); 
+                const dateDisplay = tripDate.toLocaleDateString('en-US', options);
                 const customerDisplay = trip.customerName ? `👤 ${escapeHTML(trip.customerName)} | ` : '';
                 const durationDisplay = trip.duration ? ` (${escapeHTML(trip.duration)})` : '';
                 const isPositive = net >= 0;
-                
-                let reasonHtml = maint > 0 ? ` <span class="text-[10px] text-gray-400">(${escapeHTML(trip.maintenanceReason) || 'အခြား'})</span>` : '';
+                const reasonHtml = maint > 0 ? ` <span class="text-[10px] text-gray-400">(${escapeHTML(trip.maintenanceReason) || 'အခြား'})</span>` : '';
 
                 const card = document.createElement('div');
                 card.className = "bg-white dark:bg-surfaceLight rounded-2xl p-4 border border-gray-200 dark:border-white/5 relative flex flex-col gap-2 shadow-sm dark:shadow-none";
@@ -655,8 +1310,8 @@
                         ${maint > 0 ? `<div class="text-[11px] text-gray-500">အခြားစရိတ်: <span class="text-danger font-medium">${fmt(maint)}</span>${reasonHtml}</div>` : ''}
                     </div>
                     <div class="absolute top-3 right-3 flex gap-1">
-                        <button onclick="editTrip(${trip.id})" class="text-gray-400 hover:text-blue-500 p-1.5 active-scale"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>
-                        <button onclick="requestDelete('trip', ${trip.id})" class="text-gray-400 hover:text-danger p-1.5 active-scale"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
+                        <button type="button" data-action="edit-trip" data-id="${trip.id}" class="text-gray-400 hover:text-blue-500 p-1.5 active-scale" title="ပြင်ဆင်မည်"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>
+                        <button type="button" data-action="delete-trip" data-id="${trip.id}" class="text-gray-400 hover:text-danger p-1.5 active-scale" title="ဖျက်မည်"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
                     </div>
                 `;
                 historyList.appendChild(card);
@@ -665,89 +1320,311 @@
             document.getElementById('todayProfit').innerText = fmt(tProfit);
             document.getElementById('weekProfit').innerText = fmt(wPro);
             document.getElementById('monthProfit').innerText = fmt(mPro);
-            
+
             updateFundUI();
         };
 
-        // --- Fund System Logic ---
+        // Safe Event Delegation for Trip History List
+        document.getElementById('historyList').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const id = Number(btn.getAttribute('data-id'));
+            const action = btn.getAttribute('data-action');
+            if (action === 'edit-trip') editTrip(id);
+            if (action === 'delete-trip') requestDelete('trip', id);
+        });
+
+        // --- Fund / Balance System Logic ---
+        const setFundFilter = (filter) => {
+            fundFilter = filter;
+            ['all', 'income', 'expense', 'transfer'].forEach(f => {
+                const btn = document.getElementById('fundTab-' + f);
+                if (!btn) return;
+                if (f === filter) {
+                    btn.className = 'flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all bg-white dark:bg-surface text-gray-900 dark:text-white shadow-sm';
+                } else {
+                    btn.className = 'flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all text-gray-500';
+                }
+            });
+            updateFundUI();
+        };
+
+        const setAccountFilter = (accId) => {
+            accountFilter = (accountFilter === accId && accId !== 'all') ? 'all' : accId;
+            updateFundUI();
+        };
+
         const updateFundUI = () => {
             let totalLifeProfit = 0;
-            trips.forEach(t => { totalLifeProfit += ((Number(t.income) || 0) - ((Number(t.fuel) || 0) + (Number(t.maintenance) || 0))); });
-            
-            const fundGenerated = totalLifeProfit > 0 ? (totalLifeProfit * 0.10) : 0;
-            
-            let totalFundSpent = 0;
+            trips.forEach(t => {
+                totalLifeProfit += ((Number(t.income) || 0) - ((Number(t.fuel) || 0) + (Number(t.maintenance) || 0)));
+            });
+
+            let totalManualIn = 0, totalManualOut = 0;
+            let countIn = 0, countOut = 0;
+            const categoryTotals = {};
+            const accountBalances = {};
+            const accountLastDate = {};
+            BALANCE_ACCOUNTS.forEach(a => {
+                accountBalances[a.id] = 0;
+                accountLastDate[a.id] = null;
+            });
+
+            // Credit trip net profits into Wallet so sum of all 5 accounts === Total Balance
+            accountBalances['Wallet'] += totalLifeProfit;
+
+            const normalizedFunds = fundExpenses.map(normalizeFundEntry);
+            normalizedFunds.forEach(entry => {
+                if (entry.type === 'transfer') {
+                    const fromKey = Object.prototype.hasOwnProperty.call(accountBalances, entry.fromAccount) ? entry.fromAccount : 'Wallet';
+                    const toKey = Object.prototype.hasOwnProperty.call(accountBalances, entry.toAccount) ? entry.toAccount : 'စုဘူး';
+                    accountBalances[fromKey] -= entry.cost;
+                    accountBalances[toKey] += entry.cost;
+                    if (!accountLastDate[fromKey] || parseLocalDate(entry.date) > parseLocalDate(accountLastDate[fromKey])) {
+                        accountLastDate[fromKey] = entry.date;
+                    }
+                    if (!accountLastDate[toKey] || parseLocalDate(entry.date) > parseLocalDate(accountLastDate[toKey])) {
+                        accountLastDate[toKey] = entry.date;
+                    }
+                    return;
+                }
+
+                const accKey = Object.prototype.hasOwnProperty.call(accountBalances, entry.account) ? entry.account : 'အခြား';
+                if (entry.type === 'income') {
+                    totalManualIn += entry.cost;
+                    countIn++;
+                    accountBalances[accKey] += entry.cost;
+                } else {
+                    totalManualOut += entry.cost;
+                    countOut++;
+                    accountBalances[accKey] -= entry.cost;
+                    categoryTotals[entry.category] = (categoryTotals[entry.category] || 0) + entry.cost;
+                }
+                if (!accountLastDate[accKey] || parseLocalDate(entry.date) > parseLocalDate(accountLastDate[accKey])) {
+                    accountLastDate[accKey] = entry.date;
+                }
+            });
+
+            const totalEarned = totalLifeProfit + totalManualIn;
+            const currentBalance = totalEarned - totalManualOut;
+            const balanceEl = document.getElementById('reserveFund');
+            balanceEl.innerText = (currentBalance < 0 ? '-' : '') + fmt(Math.abs(currentBalance)) + ' Ks';
+            balanceEl.className = `text-4xl font-bold tracking-tight mb-1 ${currentBalance < 0 ? 'text-danger' : 'text-emerald-600 dark:text-primary'}`;
+
+            document.getElementById('fundTotalIn').innerText = fmt(totalEarned) + ' Ks';
+            document.getElementById('fundCountIn').innerText = `ခရီးစဉ်အမြတ် + ထည့်ငွေ (${countIn} ကြိမ်)`;
+            document.getElementById('fundTotalOut').innerText = fmt(totalManualOut) + ' Ks';
+            document.getElementById('fundCountOut').innerText = `${countOut} ကြိမ်`;
+            document.getElementById('fundTotalProfit').innerText = fmt(totalLifeProfit) + ' Ks';
+
+            // Render Account / Location Cards
+            const accGrid = document.getElementById('accountCardsGrid');
+            accGrid.innerHTML = BALANCE_ACCOUNTS.map((acc, idx) => {
+                const bal = Number(accountBalances[acc.id]) || 0;
+                const lastD = accountLastDate[acc.id];
+                const lastLabel = lastD ? parseLocalDate(lastD).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'မှတ်တမ်းမရှိသေး';
+                const isSelected = accountFilter === acc.id;
+                return `
+                    <button type="button" data-acc-index="${idx}" class="acc-filter-btn text-left p-3 rounded-xl border transition-all active-scale ${isSelected ? 'border-emerald-500 dark:border-primary bg-emerald-50/70 dark:bg-primary/10 ring-1 ring-emerald-500/40 dark:ring-primary/40' : 'border-gray-100 dark:border-white/5 bg-gray-50 dark:bg-surfaceLight'}">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="text-base">${acc.icon}</span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-gray-900 dark:text-white truncate">${escapeHTML(acc.label)}</p>
+                                <p class="text-[9px] text-gray-400">${escapeHTML(acc.sub)}</p>
+                            </div>
+                        </div>
+                        <p class="text-sm font-bold ${bal < 0 ? 'text-danger' : 'text-gray-900 dark:text-white'}">${bal < 0 ? '-' : ''}${fmt(Math.abs(bal))} <span class="text-[10px] font-normal text-gray-400">Ks</span></p>
+                        <p class="text-[9px] text-gray-400 mt-0.5">${escapeHTML(lastLabel)}</p>
+                    </button>
+                `;
+            }).join('');
+
+            const clearBtn = document.getElementById('clearAccFilterBtn');
+            const activeAccLbl = document.getElementById('activeAccountLabel');
+            if (accountFilter !== 'all') {
+                clearBtn.classList.remove('hidden');
+                activeAccLbl.innerText = `(${accountFilter})`;
+            } else {
+                clearBtn.classList.add('hidden');
+                activeAccLbl.innerText = '';
+            }
+
+            // Category Spending Breakdown
+            const breakdownEl = document.getElementById('fundCategoryBreakdown');
+            const catEntries = Object.entries(categoryTotals).sort((a, b) => b[1] - a[1]);
+            if (catEntries.length === 0) {
+                breakdownEl.innerHTML = `<p class="text-xs text-gray-400 text-center py-2">သုံးစွဲထားသော စရိတ် မရှိသေးပါ</p>`;
+            } else {
+                breakdownEl.innerHTML = catEntries.map(([cat, amt]) => {
+                    const pct = totalManualOut > 0 ? Math.round((amt / totalManualOut) * 100) : 0;
+                    return `
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-bold text-gray-700 dark:text-gray-300">${escapeHTML(cat)}</span>
+                                <span class="text-danger font-bold">${fmt(amt)} Ks <span class="text-[10px] text-gray-400 font-normal">(${pct}%)</span></span>
+                            </div>
+                            <div class="w-full h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-danger rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Transaction List
+            const filtered = normalizedFunds
+                .filter(e => fundFilter === 'all' ? true : e.type === fundFilter)
+                .filter(e => {
+                    if (accountFilter === 'all') return true;
+                    if (e.type === 'transfer') return e.fromAccount === accountFilter || e.toAccount === accountFilter;
+                    return e.account === accountFilter;
+                })
+                .sort((a, b) => parseLocalDate(b.date) - parseLocalDate(a.date) || b.id - a.id);
+
+            document.getElementById('fundTxCount').innerText = `${filtered.length} ခု`;
             const fundList = document.getElementById('fundList');
             fundList.innerHTML = '';
 
-            if (fundExpenses.length === 0) {
+            if (filtered.length === 0) {
                 document.getElementById('emptyFundState').classList.remove('hidden');
             } else {
                 document.getElementById('emptyFundState').classList.add('hidden');
+                filtered.forEach(entry => {
+                    const isTransfer = entry.type === 'transfer';
+                    const isInc = entry.type === 'income';
+                    const dateDisplay = parseLocalDate(entry.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                    const fCard = document.createElement('div');
+                    fCard.className = "bg-white dark:bg-surfaceLight p-3.5 rounded-xl border border-gray-100 dark:border-white/5 shadow-sm";
+
+                    if (isTransfer) {
+                        const fromAcc = BALANCE_ACCOUNTS.find(a => a.id === entry.fromAccount) || BALANCE_ACCOUNTS[3];
+                        const toAcc = BALANCE_ACCOUNTS.find(a => a.id === entry.toAccount) || BALANCE_ACCOUNTS[2];
+                        fCard.innerHTML = `
+                            <div class="flex justify-between items-start gap-2">
+                                <div class="flex items-start gap-2.5 min-w-0">
+                                    <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h4 class="text-sm font-bold text-gray-900 dark:text-white truncate">${fromAcc.icon} ${escapeHTML(entry.fromAccount)} → ${toAcc.icon} ${escapeHTML(entry.toAccount)}</h4>
+                                        <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                                            <span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400">အကောင့်ပြောင်း/ငွေလွှဲ</span>
+                                            <span class="text-[10px] text-gray-400">${dateDisplay}</span>
+                                        </div>
+                                        ${entry.note ? `<p class="text-[11px] text-gray-500 mt-1">${escapeHTML(entry.note)}</p>` : ''}
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-end shrink-0 gap-1">
+                                    <span class="font-bold text-sm text-blue-600 dark:text-blue-400">⇄ ${fmt(entry.cost)}</span>
+                                    <div class="flex items-center gap-1">
+                                        <button type="button" data-action="edit-fund" data-id="${entry.id}" class="text-gray-400 hover:text-blue-500 p-1 active-scale" title="ပြင်ဆင်မည်"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>
+                                        <button type="button" data-action="delete-fund" data-id="${entry.id}" class="text-gray-400 hover:text-danger p-1 active-scale" title="ဖျက်မည်"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        const accObj = BALANCE_ACCOUNTS.find(a => a.id === entry.account) || BALANCE_ACCOUNTS[4];
+                        fCard.innerHTML = `
+                            <div class="flex justify-between items-start gap-2">
+                                <div class="flex items-start gap-2.5 min-w-0">
+                                    <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${isInc ? 'bg-emerald-100 dark:bg-primary/15 text-emerald-600 dark:text-primary' : 'bg-red-100 dark:bg-danger/15 text-danger'}">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            ${isInc
+                                                ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"></path>'
+                                                : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M20 12H4"></path>'}
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h4 class="text-sm font-bold text-gray-900 dark:text-white truncate">${escapeHTML(entry.reason)}</h4>
+                                        <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                                            <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${accObj.badge}">${accObj.icon} ${escapeHTML(accObj.label)}</span>
+                                            <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${isInc ? 'bg-emerald-50 dark:bg-primary/10 text-emerald-700 dark:text-primary' : 'bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-300'}">${escapeHTML(entry.category)}</span>
+                                            <span class="text-[10px] text-gray-400">${dateDisplay}</span>
+                                        </div>
+                                        ${entry.note ? `<p class="text-[11px] text-gray-500 mt-1">${escapeHTML(entry.note)}</p>` : ''}
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-end shrink-0 gap-1">
+                                    <span class="font-bold text-sm ${isInc ? 'text-emerald-600 dark:text-primary' : 'text-danger'}">${isInc ? '+' : '-'}${fmt(entry.cost)}</span>
+                                    <div class="flex items-center gap-1">
+                                        <button type="button" data-action="edit-fund" data-id="${entry.id}" class="text-gray-400 hover:text-blue-500 p-1 active-scale" title="ပြင်ဆင်မည်"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>
+                                        <button type="button" data-action="delete-fund" data-id="${entry.id}" class="text-gray-400 hover:text-danger p-1 active-scale" title="ဖျက်မည်"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    fundList.appendChild(fCard);
+                });
             }
-
-            const sortedFunds = [...fundExpenses].sort((a, b) => b.id - a.id);
-            sortedFunds.forEach(exp => {
-                totalFundSpent += Number(exp.cost) || 0;
-                const options = { month: 'short', day: 'numeric', year: 'numeric' };
-                const dateDisplay = new Date(exp.id).toLocaleDateString('en-US', options); 
-                
-                const fCard = document.createElement('div');
-                fCard.className = "flex justify-between items-center bg-white dark:bg-surfaceLight p-3 rounded-xl border border-gray-100 dark:border-white/5 shadow-sm";
-                fCard.innerHTML = `
-                    <div>
-                        <h4 class="text-sm font-bold text-gray-800 dark:text-white">${escapeHTML(exp.reason)}</h4>
-                        <p class="text-[10px] text-gray-500">${dateDisplay}</p>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-danger font-bold text-sm">-${fmt(exp.cost)}</span>
-                        <button onclick="requestDelete('fund', ${exp.id})" class="text-gray-400 hover:text-danger p-1 active-scale"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
-                    </div>
-                `;
-                fundList.appendChild(fCard);
-            });
-
-            const currentFund = fundGenerated - totalFundSpent;
-            document.getElementById('fundTotalProfit').innerText = fmt(totalLifeProfit) + ' Ks';
-            document.getElementById('reserveFund').innerText = fmt(Math.floor(currentFund)) + ' Ks';
         };
+
+        // Safe Event Delegation for Account Cards
+        document.getElementById('accountCardsGrid').addEventListener('click', (e) => {
+            const btn = e.target.closest('button.acc-filter-btn');
+            if (!btn) return;
+            const i = Number(btn.getAttribute('data-acc-index'));
+            if (BALANCE_ACCOUNTS[i]) setAccountFilter(BALANCE_ACCOUNTS[i].id);
+        });
+
+        // Safe Event Delegation for Fund Transaction List
+        document.getElementById('fundList').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const id = Number(btn.getAttribute('data-id'));
+            const action = btn.getAttribute('data-action');
+            if (action === 'edit-fund') editFundEntry(id);
+            if (action === 'delete-fund') requestDelete('fund', id);
+        });
 
         // --- Modals Logic (Trip) ---
         const modalOverlay = document.getElementById('modalOverlay');
         const bottomSheet = document.getElementById('bottomSheet');
-        
+
         const openNewTripModal = () => {
             resetForm();
             openModal();
         };
 
         const openModal = () => {
+            if (modalCloseTimers.trip) {
+                clearTimeout(modalCloseTimers.trip);
+                modalCloseTimers.trip = null;
+            }
             modalOverlay.classList.remove('hidden');
             bottomSheet.classList.remove('slide-down');
             bottomSheet.classList.add('slide-up');
         };
-        
+
         const closeModal = (e, forceClose = false) => {
             if (!forceClose && e && e.target !== modalOverlay) return;
             bottomSheet.classList.remove('slide-up');
             bottomSheet.classList.add('slide-down');
-            setTimeout(() => { modalOverlay.classList.add('hidden'); resetForm(); }, 400);
+            if (modalCloseTimers.trip) clearTimeout(modalCloseTimers.trip);
+            modalCloseTimers.trip = setTimeout(() => {
+                modalOverlay.classList.add('hidden');
+                resetForm();
+                modalCloseTimers.trip = null;
+            }, 350);
         };
-        
+
         const resetForm = () => {
             editingId = null;
             document.getElementById('formTitle').innerText = 'ခရီးစဉ်အသစ်';
             document.getElementById('submitBtnText').innerText = 'သိမ်းဆည်းမည်';
             document.getElementById('tripForm').reset();
             document.getElementById('date').value = getLocalYYYYMMDD();
-            document.getElementById('fuel').value = 0; 
+            document.getElementById('fuel').value = 0;
             document.getElementById('maintenance').value = 0;
         };
 
         document.getElementById('tripForm').addEventListener('submit', (e) => {
             e.preventDefault();
             const payload = {
-                date: document.getElementById('date').value,
+                date: document.getElementById('date').value || getLocalYYYYMMDD(),
                 duration: document.getElementById('duration').value.trim(),
                 customerName: document.getElementById('customerName').value.trim(),
                 route: document.getElementById('route').value.trim(),
@@ -757,31 +1634,34 @@
                 maintenanceReason: document.getElementById('maintenanceReason').value.trim() || ''
             };
             if (editingId) {
-                const index = trips.findIndex(t => t.id === editingId);
+                const index = trips.findIndex(t => Number(t.id) === Number(editingId));
                 if (index > -1) trips[index] = { ...payload, id: editingId };
                 showToast('ပြင်ဆင်မှု သိမ်းဆည်းပြီးပါပြီ');
             } else {
                 trips.push({ ...payload, id: Date.now() });
                 showToast('မှတ်တမ်း သိမ်းဆည်းပြီးပါပြီ');
             }
-            localStorage.setItem('oway_pro_trips', JSON.stringify(trips));
-            updateUI(); 
+            saveStorage('oway_pro_trips', trips);
+            updateUI();
+            if (document.getElementById('view-calendar').classList.contains('active')) renderCalendar();
+            if (document.getElementById('view-roi').classList.contains('active')) renderROI();
+            if (document.getElementById('view-export').classList.contains('active')) initExportView();
             closeModal(null, true);
         });
 
         const editTrip = (id) => {
-            const trip = trips.find(t => t.id === id);
+            const trip = trips.find(t => Number(t.id) === Number(id));
             if (!trip) return;
-            editingId = id;
+            editingId = trip.id;
             document.getElementById('formTitle').innerText = 'မှတ်တမ်း ပြင်ဆင်ရန်';
             document.getElementById('submitBtnText').innerText = 'ပြင်ဆင်မည်';
-            document.getElementById('date').value = trip.date; 
-            document.getElementById('duration').value = trip.duration;
-            document.getElementById('customerName').value = trip.customerName || ''; 
-            document.getElementById('route').value = trip.route;
-            document.getElementById('income').value = trip.income; 
+            document.getElementById('date').value = trip.date || getLocalYYYYMMDD();
+            document.getElementById('duration').value = trip.duration || '';
+            document.getElementById('customerName').value = trip.customerName || '';
+            document.getElementById('route').value = trip.route || '';
+            document.getElementById('income').value = trip.income || 0;
             document.getElementById('fuel').value = trip.fuel || 0;
-            document.getElementById('maintenance').value = trip.maintenance || 0; 
+            document.getElementById('maintenance').value = trip.maintenance || 0;
             document.getElementById('maintenanceReason').value = trip.maintenanceReason || '';
             openModal();
         };
@@ -789,62 +1669,282 @@
         // --- Modals Logic (Fund) ---
         const fundModalOverlay = document.getElementById('fundModalOverlay');
         const fundBottomSheet = document.getElementById('fundBottomSheet');
-        const openFundModal = () => {
+
+        const setFundModalType = (type, selectedCategory = null) => {
+            document.getElementById('fundType').value = type;
+            const btnIn = document.getElementById('fundTypeBtnIncome');
+            const btnOut = document.getElementById('fundTypeBtnExpense');
+            const costInput = document.getElementById('fundCost');
+            const submitBtn = document.getElementById('fundSubmitBtn');
+            const reasonLabel = document.getElementById('fundReasonLabel');
+            const reasonInput = document.getElementById('fundReason');
+            const catSelect = document.getElementById('fundCategory');
+
+            const cats = FUND_CATEGORIES[type] || FUND_CATEGORIES.expense;
+            catSelect.innerHTML = cats.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+            if (selectedCategory && cats.includes(selectedCategory)) {
+                catSelect.value = selectedCategory;
+            }
+
+            if (type === 'income') {
+                btnIn.className = 'py-2 rounded-lg text-xs font-bold transition-all bg-emerald-600 dark:bg-primary text-white dark:text-black shadow-sm';
+                btnOut.className = 'py-2 rounded-lg text-xs font-bold transition-all text-gray-500';
+                costInput.className = 'input-clean text-xl font-bold text-emerald-600 dark:text-primary';
+                submitBtn.className = 'w-full bg-emerald-600 dark:bg-primary text-white dark:text-black font-bold py-3.5 rounded-xl mt-2 active-scale';
+                submitBtn.innerText = editingFundId ? 'ပြင်ဆင်မှု သိမ်းမည်' : 'ရန်ပုံငွေ ထည့်သွင်းမည်';
+                reasonLabel.innerText = 'အကြောင်းအရာ / ဝင်ငွေအရင်းအမြစ်';
+                reasonInput.placeholder = 'ဥပမာ - ဒီနေ့အမြတ်မှ ခွဲထည့်ငွေ';
+            } else {
+                btnOut.className = 'py-2 rounded-lg text-xs font-bold transition-all bg-danger text-white shadow-sm';
+                btnIn.className = 'py-2 rounded-lg text-xs font-bold transition-all text-gray-500';
+                costInput.className = 'input-clean text-xl font-bold text-danger';
+                submitBtn.className = 'w-full bg-gray-900 dark:bg-white text-white dark:text-black font-bold py-3.5 rounded-xl mt-2 active-scale';
+                submitBtn.innerText = editingFundId ? 'ပြင်ဆင်မှု သိမ်းမည်' : 'ထုတ်သုံးမှု မှတ်တမ်းတင်မည်';
+                reasonLabel.innerText = 'အကြောင်းပြချက် / ပစ္စည်းအမည်';
+                reasonInput.placeholder = 'ဥပမာ - တာယာအသစ်လဲခြင်း';
+            }
+        };
+
+        const openFundModal = (type = 'expense') => {
+            if (modalCloseTimers.fund) {
+                clearTimeout(modalCloseTimers.fund);
+                modalCloseTimers.fund = null;
+            }
+            editingFundId = null;
             document.getElementById('fundForm').reset();
+            document.getElementById('fundDate').value = getLocalYYYYMMDD();
+            document.getElementById('fundAccount').value = accountFilter !== 'all' ? accountFilter : 'Wallet';
+            document.getElementById('fundModalTitle').innerText = type === 'income' ? 'ရန်ပုံငွေ ထည့်သွင်းမည်' : 'ရန်ပုံငွေ ထုတ်သုံးမည်';
+            setFundModalType(type);
             fundModalOverlay.classList.remove('hidden');
             fundBottomSheet.classList.remove('slide-down');
             fundBottomSheet.classList.add('slide-up');
         };
-        
+
+        const editFundEntry = (id) => {
+            const raw = fundExpenses.find(f => Number(f.id) === Number(id));
+            if (!raw) return;
+            const entry = normalizeFundEntry(raw);
+            if (entry.type === 'transfer') {
+                editTransferEntry(entry.id);
+                return;
+            }
+            if (modalCloseTimers.fund) {
+                clearTimeout(modalCloseTimers.fund);
+                modalCloseTimers.fund = null;
+            }
+            editingFundId = entry.id;
+            document.getElementById('fundModalTitle').innerText = 'ရန်ပုံငွေမှတ်တမ်း ပြင်ဆင်ရန်';
+            document.getElementById('fundDate').value = entry.date;
+            document.getElementById('fundAccount').value = entry.account || 'Wallet';
+            document.getElementById('fundReason').value = entry.reason;
+            document.getElementById('fundCost').value = entry.cost;
+            document.getElementById('fundNote').value = entry.note;
+            setFundModalType(entry.type, entry.category);
+            fundModalOverlay.classList.remove('hidden');
+            fundBottomSheet.classList.remove('slide-down');
+            fundBottomSheet.classList.add('slide-up');
+        };
+
         const closeFundModal = (e, forceClose = false) => {
             if (!forceClose && e && e.target !== fundModalOverlay) return;
             fundBottomSheet.classList.remove('slide-up');
             fundBottomSheet.classList.add('slide-down');
-            setTimeout(() => { fundModalOverlay.classList.add('hidden'); }, 400);
+            if (modalCloseTimers.fund) clearTimeout(modalCloseTimers.fund);
+            modalCloseTimers.fund = setTimeout(() => {
+                fundModalOverlay.classList.add('hidden');
+                editingFundId = null;
+                modalCloseTimers.fund = null;
+            }, 350);
         };
-        
+
         document.getElementById('fundForm').addEventListener('submit', (e) => {
             e.preventDefault();
-            const exp = {
-                id: Date.now(),
-                reason: document.getElementById('fundReason').value.trim(),
-                cost: Number(document.getElementById('fundCost').value) || 0
+            const costVal = Number(document.getElementById('fundCost').value);
+            if (!Number.isFinite(costVal) || costVal <= 0) {
+                showToast('ငွေပမာဏ မှန်ကန်စွာ ထည့်ပါ');
+                return;
+            }
+            const dateVal = document.getElementById('fundDate').value || getLocalYYYYMMDD();
+            const categoryVal = document.getElementById('fundCategory').value;
+            const reasonVal = document.getElementById('fundReason').value.trim() || categoryVal;
+            const entry = {
+                type: document.getElementById('fundType').value === 'income' ? 'income' : 'expense',
+                date: dateVal,
+                category: categoryVal,
+                account: document.getElementById('fundAccount').value || 'Wallet',
+                reason: reasonVal,
+                cost: costVal,
+                note: document.getElementById('fundNote').value.trim()
             };
-            fundExpenses.push(exp);
-            localStorage.setItem('oway_pro_fund_expenses', JSON.stringify(fundExpenses));
-            updateFundUI(); 
-            closeFundModal(null, true); 
-            showToast('ရန်ပုံငွေ သုံးစွဲမှု မှတ်တမ်းတင်ပြီးပါပြီ');
+            if (editingFundId) {
+                const idx = fundExpenses.findIndex(f => Number(f.id) === Number(editingFundId));
+                if (idx > -1) fundExpenses[idx] = { ...entry, id: editingFundId };
+                showToast('ရန်ပုံငွေမှတ်တမ်း ပြင်ဆင်ပြီးပါပြီ');
+            } else {
+                fundExpenses.push({ ...entry, id: Date.now() });
+                showToast(entry.type === 'income' ? 'ရန်ပုံငွေ ထည့်သွင်းပြီးပါပြီ' : 'ရန်ပုံငွေ သုံးစွဲမှု မှတ်တမ်းတင်ပြီးပါပြီ');
+            }
+            saveStorage('oway_pro_fund_expenses', fundExpenses);
+            updateFundUI();
+            closeFundModal(null, true);
+        });
+
+        // --- Modals Logic (Account-to-Account Transfer) ---
+        const transferModalOverlay = document.getElementById('transferModalOverlay');
+        const transferBottomSheet = document.getElementById('transferBottomSheet');
+
+        const openTransferModal = () => {
+            if (modalCloseTimers.transfer) {
+                clearTimeout(modalCloseTimers.transfer);
+                modalCloseTimers.transfer = null;
+            }
+            editingTransferId = null;
+            document.getElementById('transferForm').reset();
+            document.getElementById('transferDate').value = getLocalYYYYMMDD();
+            const defaultFrom = accountFilter !== 'all' ? accountFilter : 'Wallet';
+            const defaultTo = defaultFrom === 'စုဘူး' ? 'KPay' : 'စုဘူး';
+            document.getElementById('transferFrom').value = defaultFrom;
+            document.getElementById('transferTo').value = defaultTo;
+            document.getElementById('transferModalTitle').innerText = 'အကောင့်ပြောင်း / ငွေလွှဲမည်';
+            document.getElementById('transferSubmitBtn').innerText = 'ငွေလွှဲမှု သိမ်းဆည်းမည်';
+            transferModalOverlay.classList.remove('hidden');
+            transferBottomSheet.classList.remove('slide-down');
+            transferBottomSheet.classList.add('slide-up');
+        };
+
+        const editTransferEntry = (id) => {
+            const raw = fundExpenses.find(f => Number(f.id) === Number(id));
+            if (!raw) return;
+            const entry = normalizeFundEntry(raw);
+            if (modalCloseTimers.transfer) {
+                clearTimeout(modalCloseTimers.transfer);
+                modalCloseTimers.transfer = null;
+            }
+            editingTransferId = entry.id;
+            document.getElementById('transferModalTitle').innerText = 'ငွေလွှဲမှတ်တမ်း ပြင်ဆင်ရန်';
+            document.getElementById('transferSubmitBtn').innerText = 'ပြင်ဆင်မှု သိမ်းမည်';
+            document.getElementById('transferFrom').value = entry.fromAccount || 'Wallet';
+            document.getElementById('transferTo').value = entry.toAccount || 'စုဘူး';
+            document.getElementById('transferDate').value = entry.date || getLocalYYYYMMDD();
+            document.getElementById('transferAmount').value = entry.cost || '';
+            document.getElementById('transferNote').value = entry.note || '';
+            transferModalOverlay.classList.remove('hidden');
+            transferBottomSheet.classList.remove('slide-down');
+            transferBottomSheet.classList.add('slide-up');
+        };
+
+        const closeTransferModal = (e, forceClose = false) => {
+            if (!forceClose && e && e.target !== transferModalOverlay) return;
+            transferBottomSheet.classList.remove('slide-up');
+            transferBottomSheet.classList.add('slide-down');
+            if (modalCloseTimers.transfer) clearTimeout(modalCloseTimers.transfer);
+            modalCloseTimers.transfer = setTimeout(() => {
+                transferModalOverlay.classList.add('hidden');
+                editingTransferId = null;
+                modalCloseTimers.transfer = null;
+            }, 350);
+        };
+
+        document.getElementById('transferForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fromAccount = document.getElementById('transferFrom').value;
+            const toAccount = document.getElementById('transferTo').value;
+            const amount = Number(document.getElementById('transferAmount').value);
+            const dateVal = document.getElementById('transferDate').value || getLocalYYYYMMDD();
+            const noteVal = document.getElementById('transferNote').value.trim();
+
+            if (fromAccount === toAccount) {
+                showToast('လွှဲမည့်အကောင့်နှင့် လက်ခံမည့်အကောင့် တူညီနေပါသည်');
+                return;
+            }
+            if (!Number.isFinite(amount) || amount <= 0) {
+                showToast('ငွေပမာဏ မှန်ကန်စွာ ထည့်ပါ');
+                return;
+            }
+
+            const entry = {
+                type: 'transfer',
+                fromAccount,
+                toAccount,
+                account: fromAccount,
+                category: 'အကောင့်ပြောင်း/ငွေလွှဲ',
+                reason: `${fromAccount} → ${toAccount}`,
+                cost: amount,
+                date: dateVal,
+                note: noteVal
+            };
+
+            if (editingTransferId) {
+                const idx = fundExpenses.findIndex(f => Number(f.id) === Number(editingTransferId));
+                if (idx > -1) fundExpenses[idx] = { ...entry, id: editingTransferId };
+                showToast('ငွေလွှဲမှတ်တမ်း ပြင်ဆင်ပြီးပါပြီ');
+            } else {
+                fundExpenses.push({ ...entry, id: Date.now() });
+                showToast(`${fromAccount} မှ ${toAccount} သို့ ငွေလွှဲပြီးပါပြီ`);
+            }
+            saveStorage('oway_pro_fund_expenses', fundExpenses);
+            updateFundUI();
+            closeTransferModal(null, true);
         });
 
         // --- Delete Logic ---
         const confirmDialog = document.getElementById('confirmDialog');
-        let deleteType = ''; 
-        
+
         const requestDelete = (type, id) => {
             deleteType = type;
             if (type === 'trip') tripToDelete = id;
             if (type === 'fund') fundToDelete = id;
-            confirmDialog.classList.remove('hidden'); confirmDialog.classList.add('flex');
+            confirmDialog.classList.remove('hidden');
+            confirmDialog.classList.add('flex');
         };
+
         const closeConfirm = () => {
-            confirmDialog.classList.add('hidden'); confirmDialog.classList.remove('flex');
-            tripToDelete = null; fundToDelete = null; deleteType = '';
+            confirmDialog.classList.add('hidden');
+            confirmDialog.classList.remove('flex');
+            tripToDelete = null;
+            fundToDelete = null;
+            deleteType = '';
         };
+
+        confirmDialog.addEventListener('click', (e) => {
+            if (e.target === confirmDialog) closeConfirm();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (!confirmDialog.classList.contains('hidden')) {
+                closeConfirm();
+            } else if (!transferModalOverlay.classList.contains('hidden')) {
+                closeTransferModal(null, true);
+            } else if (!fundModalOverlay.classList.contains('hidden')) {
+                closeFundModal(null, true);
+            } else if (!modalOverlay.classList.contains('hidden')) {
+                closeModal(null, true);
+            } else if (!sidebar.classList.contains('-translate-x-full')) {
+                toggleSidebar();
+            }
+        });
+
         document.getElementById('confirmActionBtn').addEventListener('click', () => {
-            if (deleteType === 'trip' && tripToDelete) {
-                trips = trips.filter(t => t.id !== tripToDelete);
-                localStorage.setItem('oway_pro_trips', JSON.stringify(trips));
-                updateUI(); showToast('မှတ်တမ်း ဖျက်ပြီးပါပြီ');
-            } else if (deleteType === 'fund' && fundToDelete) {
-                fundExpenses = fundExpenses.filter(f => f.id !== fundToDelete);
-                localStorage.setItem('oway_pro_fund_expenses', JSON.stringify(fundExpenses));
-                updateFundUI(); showToast('ဖျက်ပြီးပါပြီ');
+            if (deleteType === 'trip' && tripToDelete !== null) {
+                trips = trips.filter(t => Number(t.id) !== Number(tripToDelete));
+                saveStorage('oway_pro_trips', trips);
+                updateUI();
+                if (document.getElementById('view-calendar').classList.contains('active')) renderCalendar();
+                if (document.getElementById('view-roi').classList.contains('active')) renderROI();
+                if (document.getElementById('view-export').classList.contains('active')) initExportView();
+                showToast('မှတ်တမ်း ဖျက်ပြီးပါပြီ');
+            } else if (deleteType === 'fund' && fundToDelete !== null) {
+                fundExpenses = fundExpenses.filter(f => Number(f.id) !== Number(fundToDelete));
+                saveStorage('oway_pro_fund_expenses', fundExpenses);
+                updateFundUI();
+                showToast('ဖျက်ပြီးပါပြီ');
             }
             closeConfirm();
         });
 
-        // --- Calendar & ROI logic ---
+        // --- Calendar & ROI Logic ---
         const changeCalMonth = (delta) => {
             calViewDate.setMonth(calViewDate.getMonth() + delta);
             renderCalendar();
@@ -858,7 +1958,7 @@
             const firstDay = new Date(year, month, 1).getDay();
             const daysInMonth = new Date(year, month + 1, 0).getDate();
             const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
-            
+
             const profitMap = {};
             trips.forEach(t => {
                 if (t.date && t.date.startsWith(monthPrefix)) {
@@ -868,17 +1968,25 @@
 
             let gridHTML = '';
             for (let i = 0; i < firstDay; i++) gridHTML += `<div class="aspect-square"></div>`;
-            
+
             const todayStr = getLocalYYYYMMDD();
             for (let d = 1; d <= daysInMonth; d++) {
                 const dateStr = `${monthPrefix}-${String(d).padStart(2, '0')}`;
                 const p = profitMap[dateStr];
-                
-                let bg = 'bg-gray-100 dark:bg-surfaceLight text-gray-500'; let val = '-';
+
+                let bg = 'bg-gray-100 dark:bg-surfaceLight text-gray-500';
+                let val = '-';
                 if (p !== undefined) {
-                    if (p > 0) { bg = 'bg-emerald-100 dark:bg-primary/20 text-emerald-700 dark:text-primary'; val = '+' + (p / 1000).toFixed(1) + 'K'; }
-                    else if (p < 0) { bg = 'bg-red-100 dark:bg-red-900/30 text-danger'; val = (p / 1000).toFixed(1) + 'K'; }
-                    else { bg = 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'; val = '0'; }
+                    if (p > 0) {
+                        bg = 'bg-emerald-100 dark:bg-primary/20 text-emerald-700 dark:text-primary';
+                        val = '+' + (p / 1000).toFixed(1) + 'K';
+                    } else if (p < 0) {
+                        bg = 'bg-red-100 dark:bg-red-900/30 text-danger';
+                        val = (p / 1000).toFixed(1) + 'K';
+                    } else {
+                        bg = 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300';
+                        val = '0';
+                    }
                 }
                 const isToday = (dateStr === todayStr) ? 'ring-2 ring-emerald-500 dark:ring-primary ring-offset-2 dark:ring-offset-dark' : '';
                 gridHTML += `<div class="aspect-square rounded-lg flex flex-col items-center justify-center ${bg} ${isToday} transition-all"><span class="text-[11px] font-bold">${d}</span><span class="text-[8px] mt-0.5">${val}</span></div>`;
@@ -887,34 +1995,47 @@
         };
 
         const renderROI = () => {
-            const capStr = localStorage.getItem('oway_pro_investment');
-            if (!capStr) {
-                document.getElementById('roiSetup').classList.remove('hidden'); 
+            let capStr = null;
+            try { capStr = localStorage.getItem('oway_pro_investment'); } catch (e) {}
+            const capNum = Number(capStr);
+            if (!capStr || !Number.isFinite(capNum) || capNum <= 0) {
+                document.getElementById('roiSetup').classList.remove('hidden');
                 document.getElementById('roiDisplay').classList.add('hidden');
             } else {
-                document.getElementById('roiSetup').classList.add('hidden'); 
+                document.getElementById('roiSetup').classList.add('hidden');
                 document.getElementById('roiDisplay').classList.remove('hidden');
                 let earned = 0;
                 trips.forEach(t => earned += ((Number(t.income) || 0) - ((Number(t.fuel) || 0) + (Number(t.maintenance) || 0))));
                 earned = earned > 0 ? earned : 0;
-                let percent = (earned / Number(capStr)) * 100;
+                let percent = (earned / capNum) * 100;
                 if (percent > 100) percent = 100;
 
-                document.getElementById('roiCapital').innerText = fmt(capStr); 
+                document.getElementById('roiCapital').innerText = fmt(capNum);
                 document.getElementById('roiEarned').innerText = fmt(earned);
                 document.getElementById('roiPercent').innerText = percent.toFixed(1);
                 setTimeout(() => { document.getElementById('roiBar').style.width = percent + '%'; }, 100);
             }
         };
+
         const saveCapital = () => {
             const val = Number(document.getElementById('capitalInput').value);
-            if (val > 0) { localStorage.setItem('oway_pro_investment', val); renderROI(); showToast('သိမ်းဆည်းပြီးပါပြီ'); }
+            if (Number.isFinite(val) && val > 0) {
+                try { localStorage.setItem('oway_pro_investment', String(val)); } catch (e) {}
+                renderROI();
+                showToast('သိမ်းဆည်းပြီးပါပြီ');
+            } else {
+                showToast('အရင်းငွေပမာဏ မှန်ကန်စွာ ထည့်ပါ');
+            }
         };
-        const resetCapital = () => { 
-            const oldVal = localStorage.getItem('oway_pro_investment') || '';
-            localStorage.removeItem('oway_pro_investment'); 
+
+        const resetCapital = () => {
+            let oldVal = '';
+            try {
+                oldVal = localStorage.getItem('oway_pro_investment') || '';
+                localStorage.removeItem('oway_pro_investment');
+            } catch (e) {}
             document.getElementById('capitalInput').value = oldVal;
-            renderROI(); 
+            renderROI();
         };
 
         // ==========================================
@@ -928,7 +2049,7 @@
                 if (t.date && t.date.length >= 7) monthsSet.add(t.date.substring(0, 7));
             });
             const sortedMonths = Array.from(monthsSet).sort().reverse();
-            
+
             select.innerHTML = `<option value="ALL">မှတ်တမ်းအားလုံး (All Time - ${trips.length} ခု)</option>`;
             sortedMonths.forEach(m => {
                 const count = trips.filter(t => t.date && t.date.startsWith(m)).length;
@@ -953,7 +2074,6 @@
             document.getElementById('exportRecordCount').innerText = `${list.length} ခု`;
         };
 
-        // File Download Helper
         const triggerFileDownload = (content, filename, mimeType) => {
             const blob = new Blob([content], { type: mimeType });
             const url = URL.createObjectURL(blob);
@@ -976,7 +2096,7 @@
             return s;
         };
 
-        // 1. Export Trips to Excel-compatible CSV (with UTF-8 BOM for Burmese script)
+        // 1. Export Trips CSV (10 columns aligned)
         const exportTripsCSV = () => {
             const list = getFilteredTrips();
             if (list.length === 0) {
@@ -985,7 +2105,7 @@
             }
             const filter = document.getElementById('exportFilterMonth').value;
             const headers = ['စဉ်', 'ရက်စွဲ', 'ငှားရမ်းသူ', 'ခရီးစဉ်', 'ကြာချိန်', 'ဝင်ငွေ (Ks)', 'ဆီဖိုး (Ks)', 'အခြားစရိတ် (Ks)', 'စရိတ်အကြောင်းပြချက်', 'အသားတင်အမြတ် (Ks)'];
-            
+
             let totalInc = 0, totalFuel = 0, totalMaint = 0, totalNet = 0;
             const rows = list.map((t, idx) => {
                 const inc = Number(t.income) || 0;
@@ -993,51 +2113,52 @@
                 const maint = Number(t.maintenance) || 0;
                 const net = inc - (fuel + maint);
                 totalInc += inc; totalFuel += fuel; totalMaint += maint; totalNet += net;
-                return [
-                    idx + 1,
-                    t.date,
-                    t.customerName || '-',
-                    t.route,
-                    t.duration || '-',
-                    inc,
-                    fuel,
-                    maint,
-                    t.maintenanceReason || '-',
-                    net
-                ].map(escapeCSV).join(',');
+                return [idx + 1, t.date, t.customerName || '-', t.route, t.duration || '-', inc, fuel, maint, t.maintenanceReason || '-', net].map(escapeCSV).join(',');
             });
 
             rows.push(['', '', '', 'စုစုပေါင်း (Total)', '', totalInc, totalFuel, totalMaint, '', totalNet].map(escapeCSV).join(','));
-
             const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
             const suffix = filter === 'ALL' ? getLocalYYYYMMDD() : filter;
             triggerFileDownload(csvContent, `OWay_Trips_${suffix}.csv`, 'text/csv;charset=utf-8;');
             showToast('CSV ဖိုင် Download ဆွဲပြီးပါပြီ');
         };
 
-        // 2. Export Fund Expenses CSV
+        // 2. Export Fund Ledger CSV (8 columns aligned)
         const exportFundsCSV = () => {
             if (fundExpenses.length === 0) {
-                showToast('ရန်ပုံငွေ သုံးစွဲမှုမှတ်တမ်း မရှိပါ');
+                showToast('ရန်ပုံငွေ မှတ်တမ်း မရှိပါ');
                 return;
             }
-            const headers = ['စဉ်', 'ရက်စွဲ', 'အကြောင်းပြချက် / ပစ္စည်းအမည်', 'ကုန်ကျငွေ (Ks)'];
-            let totalCost = 0;
-            const sortedFunds = [...fundExpenses].sort((a, b) => a.id - b.id);
+            const headers = ['စဉ်', 'ရက်စွဲ', 'ထားသည့်နေရာ/အကောင့်', 'အမျိုးအစား (ဝင်/ထွက်)', 'ခေါင်းစဉ်', 'အကြောင်းပြချက်', 'ငွေပမာဏ (Ks)', 'မှတ်ချက်'];
+            let totalIn = 0, totalOut = 0;
+            const sortedFunds = fundExpenses.map(normalizeFundEntry).sort((a, b) => parseLocalDate(a.date) - parseLocalDate(b.date) || a.id - b.id);
             const rows = sortedFunds.map((f, idx) => {
-                const cost = Number(f.cost) || 0;
-                totalCost += cost;
-                const d = getLocalYYYYMMDD(new Date(f.id));
-                return [idx + 1, d, f.reason, cost].map(escapeCSV).join(',');
+                if (f.type === 'income') totalIn += f.cost;
+                else if (f.type === 'expense') totalOut += f.cost;
+                const typeLabel = f.type === 'transfer' ? 'ငွေလွှဲ (⇄)' : (f.type === 'income' ? 'ငွေဝင် (+)' : 'ငွေထွက် (-)');
+                const accLabel = f.type === 'transfer' ? `${f.fromAccount} → ${f.toAccount}` : (f.account || 'Wallet');
+                return [
+                    idx + 1,
+                    f.date,
+                    accLabel,
+                    typeLabel,
+                    f.category,
+                    f.reason,
+                    f.cost,
+                    f.note || '-'
+                ].map(escapeCSV).join(',');
             });
-            rows.push(['', '', 'စုစုပေါင်း သုံးစွဲငွေ', totalCost].map(escapeCSV).join(','));
+
+            rows.push(['', '', '', '', '', 'စုစုပေါင်း ဝင်ငွေ', totalIn, ''].map(escapeCSV).join(','));
+            rows.push(['', '', '', '', '', 'စုစုပေါင်း သုံးစွဲငွေ', totalOut, ''].map(escapeCSV).join(','));
+            rows.push(['', '', '', '', '', 'လက်ကျန်ငွေ', totalIn - totalOut, ''].map(escapeCSV).join(','));
 
             const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-            triggerFileDownload(csvContent, `OWay_Fund_Expenses_${getLocalYYYYMMDD()}.csv`, 'text/csv;charset=utf-8;');
+            triggerFileDownload(csvContent, `OWay_Balance_Ledger_${getLocalYYYYMMDD()}.csv`, 'text/csv;charset=utf-8;');
             showToast('ရန်ပုံငွေ CSV Download ဆွဲပြီးပါပြီ');
         };
 
-        // 3. Export Readable Summary Report (.TXT)
+        // 3. Export Summary TXT
         const exportSummaryTXT = () => {
             const list = getFilteredTrips();
             if (list.length === 0) {
@@ -1084,7 +2205,7 @@
             showToast('အစီရင်ခံစာ TXT ဖိုင်ထုတ်ပြီးပါပြီ');
         };
 
-        // 4. Print / Save as PDF
+        // 4. Print / PDF
         const printReport = () => {
             const list = getFilteredTrips();
             if (list.length === 0) {
@@ -1093,7 +2214,7 @@
             }
             const filter = document.getElementById('exportFilterMonth').value;
             let totalInc = 0, totalFuel = 0, totalMaint = 0, totalNet = 0;
-            
+
             const rowsHTML = list.map((t, idx) => {
                 const inc = Number(t.income) || 0;
                 const fuel = Number(t.fuel) || 0;
@@ -1146,13 +2267,15 @@
 
         // 5. Full JSON Backup & Restore
         const exportFullBackupJSON = () => {
+            let investment = null;
+            try { investment = localStorage.getItem('oway_pro_investment') || null; } catch (e) {}
             const backupData = {
                 app: 'O-Way PRO',
-                version: '2.1.0',
+                version: '2.2.0',
                 exportedAt: new Date().toISOString(),
                 trips: trips,
-                fundExpenses: fundExpenses,
-                investment: localStorage.getItem('oway_pro_investment') || null
+                fundExpenses: fundExpenses.map(normalizeFundEntry),
+                investment
             };
             const jsonStr = JSON.stringify(backupData, null, 2);
             triggerFileDownload(jsonStr, `OWay_Full_Backup_${getLocalYYYYMMDD()}.json`, 'application/json');
@@ -1172,13 +2295,15 @@
                         return;
                     }
                     trips = data.trips;
-                    fundExpenses = Array.isArray(data.fundExpenses) ? data.fundExpenses : [];
-                    localStorage.setItem('oway_pro_trips', JSON.stringify(trips));
-                    localStorage.setItem('oway_pro_fund_expenses', JSON.stringify(fundExpenses));
+                    fundExpenses = Array.isArray(data.fundExpenses) ? data.fundExpenses.map(normalizeFundEntry) : [];
+                    saveStorage('oway_pro_trips', trips);
+                    saveStorage('oway_pro_fund_expenses', fundExpenses);
                     if (data.investment) {
-                        localStorage.setItem('oway_pro_investment', data.investment);
+                        try { localStorage.setItem('oway_pro_investment', String(data.investment)); } catch (err) {}
                     }
                     updateUI();
+                    renderCalendar();
+                    renderROI();
                     initExportView();
                     showToast(`မှတ်တမ်း ${trips.length} ခု ပြန်လည်ထည့်သွင်းပြီးပါပြီ`);
                 } catch (err) {
@@ -1189,15 +2314,147 @@
             reader.readAsText(file);
         };
 
-        // Utils
-        const showToast = (msg) => {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastMsg').innerText = msg;
-            toast.style.opacity = '1'; toast.style.transform = 'translate(-50%, 0)';
-            setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translate(-50%, -20px)'; }, 2500);
-        };
-
+        // Initial Render
         updateUI();
     </script>
+<script>
+        // ==========================================
+        // PWA INSTALL & FULLSCREEN CONTROLS
+        // ==========================================
+        let deferredInstallPrompt = null;
+
+        const isStandaloneMode = () => {
+            return (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches))
+                || window.navigator.standalone === true;
+        };
+
+        const syncFullscreenIcons = () => {
+            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || isStandaloneMode());
+            const exp = document.getElementById('fsExpandIcon');
+            const comp = document.getElementById('fsCompressIcon');
+            if (exp && comp) {
+                exp.classList.toggle('hidden', isFs);
+                comp.classList.toggle('hidden', !isFs);
+            }
+        };
+
+        const toggleFullscreenMode = async () => {
+            try {
+                const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+                if (!isFs) {
+                    const el = document.documentElement;
+                    if (el.requestFullscreen) {
+                        await el.requestFullscreen();
+                    } else if (el.webkitRequestFullscreen) {
+                        el.webkitRequestFullscreen();
+                    } else {
+                        showToast('iOS တွင် Safari Menu (Share) မှ Add to Home Screen နှိပ်ပြီး Full Screen သုံးပါ');
+                    }
+                } else {
+                    if (document.exitFullscreen) {
+                        await document.exitFullscreen();
+                    } else if (document.webkitExitFullscreen) {
+                        await document.webkitExitFullscreen();
+                    }
+                }
+            } catch (err) {
+                showToast('Full Screen ပြောင်း၍ မရပါ (Standalone Mode သုံးနိုင်သည်)');
+            }
+            syncFullscreenIcons();
+        };
+
+        document.addEventListener('fullscreenchange', syncFullscreenIcons);
+        document.addEventListener('webkitfullscreenchange', syncFullscreenIcons);
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const bar = document.getElementById('pwaInstallBar');
+            if (bar && !isStandaloneMode()) bar.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            const bar = document.getElementById('pwaInstallBar');
+            if (bar) bar.classList.add('hidden');
+            showToast('O-Way Pro App Install လုပ်ပြီးပါပြီ');
+            syncFullscreenIcons();
+        });
+
+        const triggerPWAInstall = async () => {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choice = await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                if (choice && choice.outcome === 'accepted') {
+                    document.getElementById('pwaInstallBar')?.classList.add('hidden');
+                }
+            } else {
+                const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+                if (isIOS) {
+                    showToast('Safari ၏ Share ခလုတ် → Add to Home Screen ကို နှိပ်ပါ');
+                } else {
+                    showToast('Browser Menu (⋮) မှ "Install app" သို့မဟုတ် "Add to Home screen" နှိပ်ပါ');
+                }
+            }
+        };
+
+        const dismissInstallBar = () => {
+            document.getElementById('pwaInstallBar')?.classList.add('hidden');
+        };
+
+        // Register inline Service Worker when served over http(s)
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+            const swCode = `
+                const CACHE_NAME = 'oway-pro-v2.2.0';
+                self.addEventListener('install', (event) => {
+                    self.skipWaiting();
+                });
+                self.addEventListener('activate', (event) => {
+                    event.waitUntil(
+                        caches.keys().then((keys) => Promise.all(
+                            keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+                        )).then(() => self.clients.claim())
+                    );
+                });
+                self.addEventListener('fetch', (event) => {
+                    if (event.request.method !== 'GET') return;
+                    event.respondWith(
+                        fetch(event.request).then((res) => {
+                            const copy = res.clone();
+                            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+                            return res;
+                        }).catch(() => caches.match(event.request))
+                    );
+                });
+            `;
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+
+        // Show subtle install helper bar on mobile browsers if not already standalone
+        if (!isStandaloneMode() && /android|iphone|ipad|ipod/i.test(navigator.userAgent)) {
+            setTimeout(() => {
+                document.getElementById('pwaInstallBar')?.classList.remove('hidden');
+            }, 800);
+        }
+        syncFullscreenIcons();
+</script>
+<script>
+        // Subtle header depth on scroll
+        (() => {
+            const scroller = document.querySelector('.flex-1.overflow-y-auto');
+            const header = document.querySelector('header');
+            if (!scroller || !header) return;
+            scroller.addEventListener('scroll', () => {
+                if (scroller.scrollTop > 8) {
+                    header.style.boxShadow = '0 10px 28px -18px rgba(0, 0, 0, 0.35)';
+                } else {
+                    header.style.boxShadow = '';
+                }
+            }, { passive: true });
+        })();
+</script>
 </body>
 </html>
